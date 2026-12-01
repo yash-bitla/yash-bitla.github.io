@@ -229,18 +229,18 @@ main p, main li { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 .repo-prs .pr-link { font-family: var(--sans); font-weight: 600; color: var(--accent); text-decoration: none; }
 .repo-prs .pr-link:hover { text-decoration: underline; }
 .site-header nav .short { display: none; }
-.post-list li {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0 1rem;
-  margin-bottom: 0.75rem;
+/* The date floats right on the line where the title ends. It moves to the next line only when it does not fit. */
+.post-list li { display: flow-root; margin-bottom: 0.75rem; }
+.post-list time {
+  float: right;
+  margin-left: 1rem;
+  line-height: calc(var(--fs-title) * 1.7);  /* the height of one title line */
+  padding-top: 0.08rem;                      /* lines up the smaller text with the title baseline */
 }
 .post-list.with-summary li { margin-bottom: 1.75rem; }
 .post-list a { font-size: var(--fs-title); font-weight: 600; color: var(--heading); text-decoration: none; }
 .post-list a:hover { text-decoration: underline; }
-.post-list p { flex-basis: 100%; margin: 0.25rem 0 0; color: var(--muted); }
+.post-list p { clear: both; margin: 0.25rem 0 0; color: var(--muted); }
 
 .post header { margin-bottom: 2.5rem; }
 .post header h1 { margin-bottom: 0.5rem; }
