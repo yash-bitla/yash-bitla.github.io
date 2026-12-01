@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" role="img" aria-labelledby="t">
+<title id="t">The terminal reports exit status 0 and the agent says it is done, while the user's files are gone.</title>
+<style>
+  .bg{fill:#fbfaf8}.card{fill:#fff;stroke:#e4e1da}.ink{fill:#1c1b19}.mut{fill:#6b6963}.blue{fill:#1f5fbf}
+  .red{fill:#c0392b}.redbg{fill:#fbe4e1}.term{fill:#1f1f1d}.termtxt{fill:#e9e7e1}.green{fill:#7fd19b}.ok{fill:#2f855a}
+  text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px}
+  .mono,.mono text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+  .h{font-weight:600;font-size:16px}
+  @media (prefers-color-scheme:dark){.bg{fill:#151514}.card{fill:#1f1f1d;stroke:#2e2d2a}.ink{fill:#e9e7e1}.mut{fill:#9a978f}.blue{fill:#7fb0f5}
+    .red{fill:#ff8a7a}.redbg{fill:#3d1f1b}.term{fill:#0c0c0b}.ok{fill:#5fd38a}}
+</style>
+<rect width="800" height="320" class="bg"/>
+
+<rect x="30" y="30" width="420" height="220" rx="10" class="term"/>
+<circle cx="52" cy="50" r="5" fill="#ff5f57"/><circle cx="70" cy="50" r="5" fill="#febc2e"/><circle cx="88" cy="50" r="5" fill="#28c840"/>
+<g class="mono">
+  <text x="50" y="90"><tspan class="green">$</tspan><tspan class="termtxt"> git checkout -- .</tspan></text>
+  <text x="50" y="118"><tspan class="green">$</tspan><tspan class="termtxt"> echo $?</tspan></text>
+  <text x="50" y="146" class="green" font-weight="700">0</text>
+  <text x="50" y="190" class="termtxt">agent: ✓ Done. I reverted the</text>
+  <text x="50" y="212" class="termtxt">       import changes.</text>
+</g>
+
+<rect x="490" y="30" width="280" height="220" rx="10" class="card"/>
+<text x="508" y="58" class="h ink">What is on disk</text>
+<g class="mono">
+  <rect x="504" y="76" width="252" height="34" rx="6" class="redbg"/>
+  <text x="514" y="98" class="red">invoices.py</text><text x="746" y="98" class="red" text-anchor="end" font-size="12">work lost</text>
+  <rect x="504" y="118" width="252" height="34" rx="6" class="redbg"/>
+  <text x="514" y="140" class="red">refunds.py</text><text x="746" y="140" class="red" text-anchor="end" font-size="12">work lost</text>
+  <rect x="504" y="160" width="252" height="34" rx="6" class="redbg"/>
+  <text x="514" y="182" class="red">payouts.py</text><text x="746" y="182" class="red" text-anchor="end" font-size="12">work lost</text>
+</g>
+<text x="508" y="226" class="mut" font-size="13">Back to the old committed code.</text>
+
+<text x="400" y="290" class="ink" text-anchor="middle"><tspan font-weight="600">142 of 165</tspan> destructive commands in the replay exited with status 0.</text>
+</svg>

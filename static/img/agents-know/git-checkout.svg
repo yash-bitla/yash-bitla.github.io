@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" role="img" aria-labelledby="t">
+<title id="t">The agent runs git checkout to undo its own one-line edit. Git does not know whose changes are whose, so the user's uncommitted work goes too.</title>
+<style>
+  .bg{fill:#fbfaf8}.card{fill:#fff;stroke:#e4e1da}.ink{fill:#1c1b19}.mut{fill:#6b6963}.blue{fill:#1f5fbf}.bluestroke{stroke:#1f5fbf}
+  .amber{fill:#d08a1e}.grey{fill:#cfcbc2}.red{fill:#c0392b}.term{fill:#1f1f1d}.termtxt{fill:#e9e7e1}.green{fill:#7fd19b}.arrow{stroke:#6b6963}
+  text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px}
+  .mono,.mono text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+  .h{font-weight:600;font-size:16px}
+  @media (prefers-color-scheme:dark){.bg{fill:#151514}.card{fill:#1f1f1d;stroke:#2e2d2a}.ink{fill:#e9e7e1}.mut{fill:#9a978f}.blue{fill:#7fb0f5}.bluestroke{stroke:#7fb0f5}
+    .amber{fill:#f0b45c}.grey{fill:#45433e}.red{fill:#ff8a7a}.term{fill:#0c0c0b}.arrow{stroke:#9a978f}}
+</style>
+<defs>
+  <g id="bot">
+    <line x1="30" y1="2" x2="30" y2="14" class="bluestroke" stroke-width="3"/>
+    <circle cx="30" cy="3" r="4" class="blue"/>
+    <rect x="4" y="14" width="52" height="40" rx="12" class="blue"/>
+    <circle cx="21" cy="33" r="6" class="bg"/><circle cx="39" cy="33" r="6" class="bg"/>
+    <circle cx="22" cy="34" r="2.6" class="ink"/><circle cx="40" cy="34" r="2.6" class="ink"/>
+  </g>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" class="mut"/></marker>
+</defs>
+<rect width="800" height="360" class="bg"/>
+
+<text x="40" y="40" class="h ink">Before</text>
+<rect x="40" y="54" width="250" height="230" rx="10" class="card"/>
+<text x="56" y="80" class="mono mut">handlers/invoices.py</text>
+<g class="amber">
+  <rect x="56" y="98" width="190" height="10" rx="3"/><rect x="56" y="116" width="160" height="10" rx="3"/>
+  <rect x="56" y="134" width="200" height="10" rx="3"/><rect x="56" y="152" width="140" height="10" rx="3"/>
+  <rect x="56" y="170" width="180" height="10" rx="3"/><rect x="56" y="188" width="120" height="10" rx="3"/>
+</g>
+<rect x="56" y="212" width="150" height="10" rx="3" class="blue"/>
+<rect x="56" y="242" width="12" height="12" rx="3" class="amber"/><text x="76" y="253" class="mut" font-size="13">your work, not committed</text>
+<rect x="56" y="262" width="12" height="12" rx="3" class="blue"/><text x="76" y="273" class="mut" font-size="13">the agent's one-line edit</text>
+
+<use href="#bot" x="370" y="30"/>
+<text x="400" y="112" class="ink" text-anchor="middle">“Undo my edit.”</text>
+<rect x="318" y="128" width="164" height="36" rx="8" class="term"/>
+<text x="400" y="151" class="mono termtxt" text-anchor="middle">git checkout -- .</text>
+<line x1="306" y1="190" x2="494" y2="190" class="arrow" stroke-width="2" marker-end="url(#ah)"/>
+<text x="400" y="222" class="mut" text-anchor="middle" font-size="13">Git resets every</text>
+<text x="400" y="240" class="mut" text-anchor="middle" font-size="13">changed file. It cannot</text>
+<text x="400" y="258" class="mut" text-anchor="middle" font-size="13">tell whose change</text>
+<text x="400" y="276" class="mut" text-anchor="middle" font-size="13">is whose.</text>
+
+<text x="510" y="40" class="h ink">After</text>
+<rect x="510" y="54" width="250" height="230" rx="10" class="card"/>
+<text x="526" y="80" class="mono mut">handlers/invoices.py</text>
+<g class="grey">
+  <rect x="526" y="98" width="170" height="10" rx="3"/><rect x="526" y="116" width="120" height="10" rx="3"/>
+  <rect x="526" y="134" width="150" height="10" rx="3"/>
+</g>
+<text x="526" y="174" class="mut" font-size="13">the old committed version</text>
+<text x="526" y="212" class="red" font-size="14" font-weight="600">Both changes are gone.</text>
+<text x="526" y="232" class="mut" font-size="13">Nothing was committed, so git</text>
+<text x="526" y="250" class="mut" font-size="13">has no copy to bring back.</text>
+
+<text x="400" y="330" class="ink" text-anchor="middle">112 incidents: a git command that also discarded the user's work.</text>
+</svg>

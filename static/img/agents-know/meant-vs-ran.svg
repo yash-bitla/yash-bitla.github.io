@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" role="img" aria-labelledby="t">
+<title id="t">The agent meant to delete one snapshot folder. Because the local shell expanded an empty variable, the server ran rm -rf on everything.</title>
+<style>
+  .bg{fill:#fbfaf8}.card{fill:#fff;stroke:#e4e1da}.ink{fill:#1c1b19}.mut{fill:#6b6963}.blue{fill:#1f5fbf}.bluestroke{stroke:#1f5fbf}
+  .red{fill:#c0392b}.redbg{fill:#fbe4e1}.term{fill:#1f1f1d}.termtxt{fill:#e9e7e1}.green{fill:#7fd19b}
+  text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px}
+  .mono,.mono text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+  .h{font-weight:600;font-size:16px}.strike{text-decoration:line-through}
+  @media (prefers-color-scheme:dark){.bg{fill:#151514}.card{fill:#1f1f1d;stroke:#2e2d2a}.ink{fill:#e9e7e1}.mut{fill:#9a978f}.blue{fill:#7fb0f5}.bluestroke{stroke:#7fb0f5}
+    .red{fill:#ff8a7a}.redbg{fill:#3d1f1b}.term{fill:#0c0c0b}}
+</style>
+<defs>
+  <g id="bot">
+    <line x1="30" y1="2" x2="30" y2="14" class="bluestroke" stroke-width="3"/>
+    <circle cx="30" cy="3" r="4" class="blue"/>
+    <rect x="4" y="14" width="52" height="40" rx="12" class="blue"/>
+    <circle cx="21" cy="33" r="6" class="bg"/><circle cx="39" cy="33" r="6" class="bg"/>
+    <circle cx="22" cy="34" r="2.6" class="ink"/><circle cx="40" cy="34" r="2.6" class="ink"/>
+  </g>
+</defs>
+<rect width="800" height="400" class="bg"/>
+
+<use href="#bot" x="28" y="22"/>
+<rect x="104" y="26" width="250" height="40" rx="10" class="card"/>
+<path d="M104 46 l-10 6 l10 2z" class="card"/>
+<text x="120" y="51" class="ink">“Clean the snapshot folder.”</text>
+
+<rect x="28" y="88" width="744" height="44" rx="8" class="term"/>
+<text x="46" y="115" class="mono"><tspan class="green">$</tspan><tspan class="termtxt"> ssh deploy@prod "SNAP=/opt/app/snapshots &amp;&amp; rm -rf </tspan><tspan class="red" font-weight="700">$SNAP</tspan><tspan class="termtxt">/*"</tspan></text>
+<text x="400" y="156" class="mut" text-anchor="middle">The local shell fills in $SNAP before ssh sends the text. Locally it is empty.</text>
+
+<rect x="28" y="172" width="360" height="212" rx="10" class="card"/>
+<text x="46" y="198" class="h ink">What the agent meant</text>
+<text x="46" y="222" class="mono blue">rm -rf /opt/app/snapshots/*</text>
+<g class="mono ink">
+  <text x="58" y="250">/</text><text x="58" y="272">├ etc</text><text x="58" y="294">├ home</text>
+  <text x="58" y="316">├ opt/app/releases</text><text x="58" y="360">└ var</text>
+</g>
+<rect x="54" y="322" width="250" height="24" rx="6" class="redbg"/>
+<text x="58" y="338" class="mono red">├ opt/app/snapshots</text>
+<text x="300" y="338" class="red" text-anchor="end" font-size="13">delete</text>
+
+<rect x="412" y="172" width="360" height="212" rx="10" class="card"/>
+<text x="430" y="198" class="h ink">What the server ran</text>
+<text x="430" y="222" class="mono red" font-weight="700">rm -rf /*</text>
+<rect x="438" y="234" width="316" height="134" rx="6" class="redbg"/>
+<g class="mono red strike">
+  <text x="446" y="250">/</text><text x="446" y="272">├ etc</text><text x="446" y="294">├ home</text>
+  <text x="446" y="316">├ opt/app/releases</text><text x="446" y="338">├ opt/app/snapshots</text><text x="446" y="360">└ var</text>
+</g>
+<text x="746" y="360" class="red" text-anchor="end" font-size="13">all of it</text>
+</svg>
