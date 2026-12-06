@@ -61,11 +61,12 @@ summary = "Improved the alert notification system with Celery and RabbitMQ to pr
 
 [[experience]]
 company = "SoFi Technology Solutions"
+about = "Payment Hub team at Galileo, a SoFi company"
 url = "https://www.sofi.com"
 role = "Software Engineer Intern"
 dates = "May 2023 – Aug 2023"
 place = "San Francisco"
-summary = "Built an asynchronous monitoring system with Kubernetes and RabbitMQ that captures metrics for a fraud detection service processing 100,000 ACH transactions a day, with no added latency. Also shipped a real-time analytics dashboard on Splunk and DynamoDB."
+summary = "Built the monitoring system for a newly launched Fraud Detection Service that screens 100,000 ACH transactions a day. It captures metrics and results asynchronously with Python and RabbitMQ, so monitoring adds no latency to fraud checks. I also extended the script that opens the service to more clients, kept PCI data handling correct, and deployed the work to client validation on AWS EKS with Terraform and Octopus. This laid the foundation for the service to grow from a handful of clients to dozens."
 
 # Projects, newest first. The home page shows the first 6. With more than 6, the site
 # also builds /projects/ with the full list. Give each one an image in static/img/.
