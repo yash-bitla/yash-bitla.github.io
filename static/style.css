@@ -189,7 +189,7 @@ main p, main li { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 .plain strong, .plain .paper { font-family: var(--sans); font-size: var(--fs-title); font-weight: 600; }
 .plain .paper, .plain strong { color: var(--heading); }
 .plain .paper { text-decoration: none; }
-.plain .paper:hover { text-decoration: underline; }
+.plain a.paper:hover { text-decoration: underline; }
 .plain > li > .meta { display: block; margin-top: 0.15rem; line-height: 1.5; }
 .plain.rows li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
 /* A date stays on one line. The name beside it wraps instead. */

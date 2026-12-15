@@ -70,7 +70,7 @@
   <ul class="plain">
     {% for paper in site.publications %}
     <li>
-      <a class="paper" href="{{ paper.url }}">{{ paper.title }}</a>
+      {% if paper.url %}<a class="paper" href="{{ paper.url }}">{{ paper.title }}</a>{% else %}<span class="paper">{{ paper.title }}</span>{% endif %}
       <span class="meta">{{ paper.authors }}. {{ paper.venue }}.</span>
     </li>
     {% endfor %}

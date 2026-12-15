@@ -112,6 +112,11 @@ result = "Plans finish about 41% sooner than the DARP + STC approach it replaces
 stack = "Python · Numba · FastAPI · React"
 
 [[publications]]
+title = "Visual Intelligence for Resilient Cities: Constraint-Aware Orchestration of Detectors and VLMs for Urban Disaster Understanding"
+authors = "Tejas Rajurkar, Abdullah Alfarrarjeh, Nealson Setiawan, Minkyung Kim, Yash Bitla, Seon Ho Kim"
+venue = "IEEE International Conference on Big Data (Big Data 2026), to appear"
+
+[[publications]]
 title = "Monitoring Urban Streets Using Deep Learning with Geo-Referenced Images"
 url = "http://bic-conference.org/2024/02_BIC_2024_Programbook_20240812_7.pdf"
 authors = "Yash Bitla, Harshita Poojary, Seon Ho Kim"
