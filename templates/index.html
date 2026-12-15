@@ -42,6 +42,18 @@
   </ol>
 </section>
 
+<section id="research">
+  <h2>Research</h2>
+  <ul class="plain">
+    {% for paper in site.publications %}
+    <li>
+      {% if paper.url %}<a class="paper" href="{{ paper.url }}">{{ paper.title }}</a>{% else %}<span class="paper">{{ paper.title }}</span>{% endif %}
+      <span class="meta">{{ paper.authors }}. {{ paper.venue }}.</span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
 <section id="projects">
   <h2>Projects</h2>
   <div class="projects">
@@ -64,18 +76,6 @@
   {% if posts|length > 5 %}<p><a href="/blog/">All posts</a></p>{% endif %}
 </section>
 {% endif %}
-
-<section id="research">
-  <h2>Research</h2>
-  <ul class="plain">
-    {% for paper in site.publications %}
-    <li>
-      {% if paper.url %}<a class="paper" href="{{ paper.url }}">{{ paper.title }}</a>{% else %}<span class="paper">{{ paper.title }}</span>{% endif %}
-      <span class="meta">{{ paper.authors }}. {{ paper.venue }}.</span>
-    </li>
-    {% endfor %}
-  </ul>
-</section>
 
 <section id="education">
   <h2>Education</h2>
