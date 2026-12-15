@@ -75,6 +75,7 @@ main p, main li { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 .site-header nav a, .site-footer a { margin-left: 1.25rem; color: var(--muted); text-decoration: none; }
 .site-header nav a:first-child { margin-left: 0; }
 .site-header nav a:hover, .site-footer a:hover { color: var(--text); }
+.site-footer a.email { margin-left: 0; color: var(--accent); }
 .site-name { font-weight: 600; color: var(--text); text-decoration: none; }
 .site-footer {
   margin-top: 4.5rem;

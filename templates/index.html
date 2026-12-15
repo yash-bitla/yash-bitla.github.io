@@ -89,12 +89,4 @@
   </ul>
 </section>
 
-<section id="contact">
-  <h2>Contact</h2>
-  <p>
-    The best way to reach me is <a href="mailto:{{ site.email }}">{{ site.email }}</a>.
-    I'm also on
-    {% for link in site.links %}<a href="{{ link.url }}">{{ link.label }}</a>{% if not loop.last %} and {% endif %}{% endfor %}.
-  </p>
-</section>
 {% endblock %}

@@ -32,11 +32,10 @@
   <main>
     {% block content %}{% endblock %}
   </main>
-  <footer class="site-footer">
-    <span>{{ site.name }}</span>
+  <footer class="site-footer" id="contact">
+    <span>The best way to reach me is <a class="email" href="mailto:{{ site.email }}">{{ site.email }}</a></span>
     <span>
       {% for link in site.links %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}
-      <a href="mailto:{{ site.email }}">Email</a>
     </span>
   </footer>
 </body>
