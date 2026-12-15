@@ -106,6 +106,8 @@ main p, main li { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
   box-shadow: 0 0 0 5px var(--bg), 0 0 0 6px var(--rule);
 }
 
+.quip { margin: -0.4rem 0 1.25rem; font-size: 1.15rem; color: var(--muted); }
+.quip del { text-decoration-thickness: 2px; text-decoration-color: var(--accent); }
 .hero-side { display: flex; flex-direction: column; align-items: center; gap: 1.75rem; }
 .logos { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 18px; list-style: none; margin: 0; padding: 0; }
 .logos a { display: block; height: 34px; transition: transform 0.15s; }
