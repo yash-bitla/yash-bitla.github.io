@@ -41,13 +41,23 @@ current = true
 summary = "I lead Bold's integrations with 9 national health plans, worth about $15M and covering more than 11M eligible Medicare members, from technical scoping to the secure PHI exchange with each plan. Along the way, I scaled HIPAA-compliant eligibility ingestion 22x to unblock Kaiser Permanente, our largest contract, and I built the real-time eligibility check at signup and the platform Client Success uses to onboard new partners. I also built Bold's first production ML platform on MLflow, Databricks and ECS, which serves our recommendation models to 177K active members at under 50 ms p99, and I use LLMs to turn class transcripts and member assessments into model features. For members, I built the AI-curated daily plan and real-time class switching, which raised billable conversion 18% and class completion from 21% to 37% in A/B tests."
 
 [[experience]]
+company = "USC Integrated Media Systems Center"
+about = "Research center at the University of Southern California"
+url = "https://imsc.usc.edu/"
+role = "Researcher"
+dates = "May 2022 – Present"
+place = "Los Angeles"
+current = true
+summary = "I research computer vision and vision-language models for smart city problems under Prof. Seon Ho Kim. I built the detection and tracking system for street-level monitoring of homeless encampments in Los Angeles (IEEE ICIP 2023), applied deep learning to geo-referenced street images for urban street monitoring (BIC 2024), and co-authored a paper on detector and VLM orchestration for disaster response (IEEE Big Data 2026). Now I study which visual cues and scene layouts CLIP models use when they are adapted to locate street-level images within a city, and I am part of a systematic review of how detectors and VLMs are deployed for disaster response under limits on compute, bandwidth and mission time."
+
+[[experience]]
 company = "Dragonfruit AI"
 about = "Series A video AI startup"
 url = "https://www.dragonfruit.ai"
 role = "Software Engineer Intern"
 dates = "Mar 2024 – Aug 2024"
 place = "Menlo Park"
-summary = "Improved the alert notification system with Celery and RabbitMQ to process and analyze 10,000 false-positive alerts, and built REST APIs with per-client configuration for real-time alert processing."
+summary = "I built backend and ML infrastructure for a video AI platform. My work included Dockerized model training pipelines with Weights & Biases tracking, and asynchronous alert processing with Celery, RabbitMQ and PostgreSQL that analyzed 10,000 false-positive alerts."
 
 [[experience]]
 company = "SoFi Technology Solutions"
