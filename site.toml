@@ -12,6 +12,10 @@ url = "https://github.com/yash-bitla"
 label = "LinkedIn"
 url = "https://linkedin.com/in/yash-bitla"
 
+[[links]]
+label = "Resume"
+url = "/Yash-Bitla-Resume.pdf"
+
 # Logos under the photo, in this order.
 [[logos]]
 name = "Age Bold"
