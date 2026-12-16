@@ -72,6 +72,13 @@ dates = "May 2023 – Aug 2023"
 place = "San Francisco"
 summary = "Built the monitoring system for a newly launched Fraud Detection Service that screens 100,000 ACH transactions a day. It captures metrics and results asynchronously with Python and RabbitMQ, so monitoring adds no latency to fraud checks. I also extended the script that opens the service to more clients, kept PCI data handling correct, and deployed the work to client validation on AWS EKS with Terraform and Octopus. This laid the foundation for the service to grow from a handful of clients to dozens."
 
+[[experience]]
+company = "Development Monitors"
+role = "Software Engineer, ML"
+dates = "Jan 2021 – Dec 2021"
+place = "Arlington"
+summary = "I built a computer vision pipeline that detects building footprints and roof types in satellite imagery of Afghanistan and the USA, and turns them into map polygons for a community mapping web application. I trained the model that digitizes Afghan roofs to 80% IoU, which cut the digitizing time from 20 minutes to 1 minute. I also automated flood risk analysis for a World Bank project: it overlays the detected buildings on historical flood data for 6 villages in Afghanistan and for areas in the USA, which cut each analysis from 10 minutes to 30 seconds."
+
 # Projects, newest first. The home page shows the first 6. With more than 6, the site
 # also builds /projects/ with the full list. Give each one an image in static/img/.
 # The image area is 16:9. `image_fit` is "cover" (fill and crop) or "contain" (show all).
