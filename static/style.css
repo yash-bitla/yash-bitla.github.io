@@ -247,6 +247,13 @@ h3 .company { color: var(--heading); }
 .post-list a { font-size: var(--fs-title); font-weight: 600; color: var(--heading); text-decoration: none; }
 .post-list a:hover { text-decoration: underline; }
 .post-list p { clear: both; margin: 0.25rem 0 0; color: var(--muted); }
+/* A long title wraps in its own column, and the category and date stay on the first line.
+   On phones there is no room for two columns, so the date floats. */
+@media (min-width: 701px) {
+  .post-list li:has(> time) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.5rem; align-items: start; }
+  .post-list li > time { margin-left: 0; }
+  .post-list li > p { grid-column: 1 / -1; }
+}
 
 .post header { margin-bottom: 2.5rem; }
 .post header h1 { margin-bottom: 0.5rem; }
