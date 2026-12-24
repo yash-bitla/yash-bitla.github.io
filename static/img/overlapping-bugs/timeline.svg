@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 262" role="img" aria-labelledby="t">
+<title id="t">Bad commit 1 is in from 17:14 to 18:34. Bad commit 2 is in from 17:37 to 19:08. The test job fails until the second revert.</title>
+<style>
+  .bg{fill:#fbfaf8}.card{fill:#fff;stroke:#e4e1da}.ink{fill:#1c1b19}.mut{fill:#6b6963}.blue{fill:#1f5fbf}.grey{fill:#b9b5ab}.line{stroke:#6b6963}.axis{stroke:#d5d1c8}
+  .red{fill:#c0392b}.redbg{fill:#fbe4e1}
+  text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px}
+  .h{font-weight:600;font-size:16px}.b{font-weight:600}
+  @media (prefers-color-scheme:dark){.bg{fill:#151514}.card{fill:#1f1f1d;stroke:#2e2d2a}.ink{fill:#e9e7e1}.mut{fill:#9a978f}.blue{fill:#7fb0f5}.grey{fill:#5d5a53}.line{stroke:#9a978f}.axis{stroke:#3a3834}
+    .red{fill:#ff8a7a}.redbg{fill:#3d1f1b}}
+</style>
+<rect width="800" height="262" class="bg"/>
+<text x="28" y="36" class="h ink">One test job, two bad commits (15 July 2026, UTC)</text>
+<line x1="170" x2="170" y1="58" y2="222" class="axis"/><text x="170" y="244" text-anchor="middle" class="mut">17:00</text>
+<line x1="290" x2="290" y1="58" y2="222" class="axis"/><text x="290" y="244" text-anchor="middle" class="mut">17:30</text>
+<line x1="410" x2="410" y1="58" y2="222" class="axis"/><text x="410" y="244" text-anchor="middle" class="mut">18:00</text>
+<line x1="530" x2="530" y1="58" y2="222" class="axis"/><text x="530" y="244" text-anchor="middle" class="mut">18:30</text>
+<line x1="650" x2="650" y1="58" y2="222" class="axis"/><text x="650" y="244" text-anchor="middle" class="mut">19:00</text>
+<line x1="770" x2="770" y1="58" y2="222" class="axis"/><text x="770" y="244" text-anchor="middle" class="mut">19:30</text>
+<text x="28" y="89" class="ink">Bad commit 1</text><rect x="226" y="68" width="320" height="32" rx="4" class="grey"/><text x="238" y="89" class="ink">17:14 to 18:34</text>
+<text x="28" y="137" class="ink">Bad commit 2</text><rect x="318" y="116" width="364" height="32" rx="4" class="grey"/><text x="330" y="137" class="ink">17:37 to 19:08</text>
+<text x="28" y="193" class="ink">Test job</text><rect x="226" y="172" width="456" height="32" rx="4" class="redbg"/><text x="238" y="193" class="red b">Fails on 24 commits in a row</text>
+<text x="690" y="193" class="ink b">Passes</text>
+<line x1="546" x2="546" y1="60" y2="222" class="line" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="554" y="88" class="ink">First revert. Still red.</text>
+</svg>

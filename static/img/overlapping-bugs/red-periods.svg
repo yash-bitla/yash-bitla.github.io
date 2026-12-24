@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 424" role="img" aria-labelledby="t">
+<title id="t">Of 298 red periods, 222 had no bad commit found, 71 had one and 5 had two or more. Of 50 unexplained periods, 25 ran out of time, 14 were machine or network problems, 9 were flaky tests and 2 were real code problems.</title>
+<style>
+  .bg{fill:#fbfaf8}.card{fill:#fff;stroke:#e4e1da}.ink{fill:#1c1b19}.mut{fill:#6b6963}.blue{fill:#1f5fbf}.grey{fill:#b9b5ab}.line{stroke:#6b6963}.axis{stroke:#d5d1c8}
+  .red{fill:#c0392b}.redbg{fill:#fbe4e1}
+  text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px}
+  .h{font-weight:600;font-size:16px}.b{font-weight:600}
+  @media (prefers-color-scheme:dark){.bg{fill:#151514}.card{fill:#1f1f1d;stroke:#2e2d2a}.ink{fill:#e9e7e1}.mut{fill:#9a978f}.blue{fill:#7fb0f5}.grey{fill:#5d5a53}.line{stroke:#9a978f}.axis{stroke:#3a3834}
+    .red{fill:#ff8a7a}.redbg{fill:#3d1f1b}}
+</style>
+<rect width="800" height="424" class="bg"/>
+<text x="28" y="38" class="h ink">298 red periods in PyTorch</text>
+<text x="28" y="60" class="mut">By the number of bad commits that explain them</text>
+<text x="250" y="95" text-anchor="end" class="ink">None found</text>
+<path d="M262 78 h368.5 a4 4 0 0 1 4 4 v16 a4 4 0 0 1 -4 4 h-368.5 z" class="grey"><title>None found: 222 of 298</title></path>
+<text x="644.5" y="95" class="ink"><tspan class="b">222</tspan><tspan class="mut">  (74.5%)</tspan></text>
+<text x="250" y="131" text-anchor="end" class="ink">One</text>
+<path d="M262 114 h115.1 a4 4 0 0 1 4 4 v16 a4 4 0 0 1 -4 4 h-115.1 z" class="grey"><title>One: 71 of 298</title></path>
+<text x="391.1" y="131" class="ink"><tspan class="b">71</tspan><tspan class="mut">  (23.8%)</tspan></text>
+<text x="250" y="167" text-anchor="end" class="ink">Two or more (overlap)</text>
+<path d="M262 150 h4.4 a4 4 0 0 1 4 4 v16 a4 4 0 0 1 -4 4 h-4.4 z" class="blue"><title>Two or more (overlap): 5 of 298</title></path>
+<text x="280.4" y="167" class="ink"><tspan class="b">5</tspan><tspan class="mut">  (1.7%)</tspan></text>
+<line x1="262" x2="262" y1="74" y2="178" class="axis"/>
+<text x="412" y="167" class="mut">Needed: 10%, or 30 periods</text>
+<text x="28" y="226" class="h ink">50 of the periods with no bad commit found</text>
+<text x="28" y="248" class="mut">What the logs showed</text>
+<text x="250" y="283" text-anchor="end" class="ink">Ran out of time</text>
+<path d="M262 266 h246.0 a4 4 0 0 1 4 4 v16 a4 4 0 0 1 -4 4 h-246.0 z" class="grey"><title>Ran out of time: 25 of 50</title></path>
+<text x="522.0" y="283" class="ink"><tspan class="b">25</tspan><tspan class="mut">  (50.0%)</tspan></text>
+<text x="250" y="319" text-anchor="end" class="ink">Machine or network</text>
+<path d="M262 302 h136.0 a4 4 0 0 1 4 4 v16 a4 4 0 0 1 -4 4 h-136.0 z" class="grey"><title>Machine or network: 14 of 50</title></path>
+<text x="412.0" y="319" class="ink"><tspan class="b">14</tspan><tspan class="mut">  (28.0%)</tspan></text>
+<text x="250" y="355" text-anchor="end" class="ink">Flaky test</text>
+<path d="M262 338 h86.0 a4 4 0 0 1 4 4 v16 a4 4 0 0 1 -4 4 h-86.0 z" class="grey"><title>Flaky test: 9 of 50</title></path>
+<text x="362.0" y="355" class="ink"><tspan class="b">9</tspan><tspan class="mut">  (18.0%)</tspan></text>
+<text x="250" y="391" text-anchor="end" class="ink">Real code problem</text>
+<path d="M262 374 h16.0 a4 4 0 0 1 4 4 v16 a4 4 0 0 1 -4 4 h-16.0 z" class="blue"><title>Real code problem: 2 of 50</title></path>
+<text x="292.0" y="391" class="ink"><tspan class="b">2</tspan><tspan class="mut">  (4.0%)</tspan></text>
+<line x1="262" x2="262" y1="262" y2="402" class="axis"/>
+</svg>
