@@ -235,11 +235,8 @@ h3 .company { color: var(--heading); }
 .repo-prs .pr-link { font-family: var(--sans); font-weight: 600; color: var(--accent); text-decoration: none; }
 .repo-prs .pr-link:hover { text-decoration: underline; }
 .site-header nav .short { display: none; }
-/* The date floats right on the line where the title ends. It moves to the next line only when it does not fit. */
 .post-list li { display: flow-root; margin-bottom: 0.75rem; }
 .post-list time {
-  float: right;
-  margin-left: 1rem;
   line-height: calc(var(--fs-title) * 1.7);  /* the height of one title line */
   padding-top: 0.08rem;                      /* lines up the smaller text with the title baseline */
 }
@@ -248,10 +245,9 @@ h3 .company { color: var(--heading); }
 .post-list a:hover { text-decoration: underline; }
 .post-list p { clear: both; margin: 0.25rem 0 0; color: var(--muted); }
 /* A long title wraps in its own column, and the category and date stay on the first line.
-   On phones there is no room for two columns, so the date floats. */
+   On phones there is no room for two columns, so the date goes under the title. */
 @media (min-width: 701px) {
   .post-list li:has(> time) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.5rem; align-items: start; }
-  .post-list li > time { margin-left: 0; }
   .post-list li > p { grid-column: 1 / -1; }
 }
 
@@ -303,6 +299,12 @@ blockquote { margin: 1.5rem 0; padding-left: 1rem; border-left: 2px solid var(--
   .site-header nav a { margin-left: 0; }
   .site-header nav .long { display: none; }
   .site-header nav .short { display: inline; }
+  /* All running text is justified, titles too. Hyphens keep the gaps between words small. */
+  h1, h3, main .meta, .project p.meta, .plain li, .post-list li, .highlights .h-note {
+    text-align: justify; hyphens: auto; -webkit-hyphens: auto;
+  }
+  /* The category and date go under the title, like the authors under a paper. */
+  .post-list time { display: block; margin: 0.15rem 0 0; padding: 0; line-height: 1.5; }
 }
 
 @media (prefers-reduced-motion: reduce) {
