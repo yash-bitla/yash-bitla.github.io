@@ -99,3 +99,5 @@ This is one project, and an unusual one: some of its defects show up only in Met
 PyTorch's [merge rules](https://github.com/pytorch/pytorch/blob/main/.github/merge_rules.yaml) name who must approve which files, so most of these 1,253 defects had probably been through review already. My test shows where a rule would have sent them. It cannot show that a person would have caught them.
 
 I used AI agents to write the analysis code and to sort 991 of the revert reasons. A bot had made the other 595 reverts, and I counted all of those as defects. A second AI reader labelled 100 of the reasons without seeing the first answers, and they agreed on 97. For the changes that were not reverted, I used a random sample of 3,000 and scaled it up.
+
+The [code, labels and data](https://github.com/yash-bitla/review-rules) are on GitHub, so you can check the numbers or try your own rule.
