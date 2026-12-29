@@ -83,6 +83,16 @@ summary = "I built a computer vision pipeline that detects building footprints a
 # also builds /projects/ with the full list. Give each one an image in static/img/.
 # The image area is 16:9. `image_fit` is "cover" (fill and crop) or "contain" (show all).
 [[projects]]
+name = "Map Time Machine"
+image = "/img/map-time-machine/card.jpg"
+image_alt = "The map of Venice, Los Angeles, with a line in the middle: mostly empty blocks on 1 April 2016 on the left, and blocks full of buildings on 30 November 2026 on the right"
+image_fit = "cover"
+url = "https://yashbitla.com/map-time-machine/"
+summary = "A web page that shows how volunteers drew OpenStreetMap in Los Angeles and Mumbai, on any day since 2008. I designed a file format for it, so the browser reads only the parts it needs from one file of up to 1.5 GB, with no database."
+result = "On a simulated 4G connection, a typical view loaded in 212 ms, against 226 ms for map tiles and 2,998 ms for DuckDB in the browser. It returns exact shapes, and needs 11% more bytes than the tiles."
+stack = "Python · JavaScript · HTTP range requests · Zstandard · Cloudflare R2"
+
+[[projects]]
 name = "Event Discovery Service"
 image = "/img/event-discovery-load.png"
 image_alt = "Chart of requests served against requests sent: with the Redis cache the service serves all 1,200 a second, and without it the service stops near 600"
