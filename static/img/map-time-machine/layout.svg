@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" role="img" aria-labelledby="t">
+<title id="t">Three ways to store the past, with a read of the map of 2014. Photos only: one photo is read, but nine full copies are stored. Diary only: one photo and every change until 2014 are read. Both: the photo and the changes of one short period are read.</title>
+<style>
+  .bg{fill:#fbfaf8}.ink{fill:#1c1b19}.mut{fill:#6b6963}.photo{fill:#b9b5ab}.tick{stroke:#b9b5ab;stroke-width:3}.on{fill:#1f5fbf}.ton{stroke:#1f5fbf;stroke-width:3}.axis{stroke:#d5d1c8}.want{stroke:#1c1b19;stroke-width:2;stroke-dasharray:4 4}
+  text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px}
+  .h{font-weight:600;font-size:16px}.b{font-weight:600}
+  @media (prefers-color-scheme:dark){.bg{fill:#151514}.ink{fill:#e9e7e1}.mut{fill:#9a978f}.photo{fill:#5d5a53}.tick{stroke:#5d5a53}.on{fill:#7fb0f5}.ton{stroke:#7fb0f5}.axis{stroke:#3a3834}.want{stroke:#e9e7e1}}
+</style>
+<rect width="800" height="330" class="bg"/>
+<text x="28" y="34" class="h ink">You ask for one street on a day in 2014</text>
+<rect x="470" y="22" width="14" height="14" rx="2" class="on"/><text x="490" y="34" class="mut">downloaded</text>
+<rect x="600" y="22" width="14" height="14" rx="2" class="photo"/><text x="620" y="34" class="mut">stored, not needed</text>
+<text x="28" y="88" class="b ink">Photos only</text><text x="28" y="107" class="mut">Large file</text>
+<rect x="180" y="70" width="26" height="42" rx="3" class="photo"/>
+<rect x="244" y="70" width="26" height="42" rx="3" class="photo"/>
+<rect x="308" y="70" width="26" height="42" rx="3" class="photo"/>
+<rect x="372" y="70" width="26" height="42" rx="3" class="on"/>
+<rect x="436" y="70" width="26" height="42" rx="3" class="photo"/>
+<rect x="500" y="70" width="26" height="42" rx="3" class="photo"/>
+<rect x="564" y="70" width="26" height="42" rx="3" class="photo"/>
+<rect x="628" y="70" width="26" height="42" rx="3" class="photo"/>
+<rect x="692" y="70" width="26" height="42" rx="3" class="photo"/>
+<text x="28" y="163" class="b ink">Diary only</text><text x="28" y="182" class="mut">Long read</text>
+<rect x="180" y="145" width="26" height="42" rx="3" class="on"/>
+<line x1="218" x2="218" y1="155" y2="187" class="ton"/>
+<line x1="234" x2="234" y1="155" y2="187" class="ton"/>
+<line x1="250" x2="250" y1="155" y2="187" class="ton"/>
+<line x1="266" x2="266" y1="155" y2="187" class="ton"/>
+<line x1="282" x2="282" y1="155" y2="187" class="ton"/>
+<line x1="298" x2="298" y1="155" y2="187" class="ton"/>
+<line x1="314" x2="314" y1="155" y2="187" class="ton"/>
+<line x1="330" x2="330" y1="155" y2="187" class="ton"/>
+<line x1="346" x2="346" y1="155" y2="187" class="ton"/>
+<line x1="362" x2="362" y1="155" y2="187" class="ton"/>
+<line x1="378" x2="378" y1="155" y2="187" class="ton"/>
+<line x1="394" x2="394" y1="155" y2="187" class="tick"/>
+<line x1="410" x2="410" y1="155" y2="187" class="tick"/>
+<line x1="426" x2="426" y1="155" y2="187" class="tick"/>
+<line x1="442" x2="442" y1="155" y2="187" class="tick"/>
+<line x1="458" x2="458" y1="155" y2="187" class="tick"/>
+<line x1="474" x2="474" y1="155" y2="187" class="tick"/>
+<line x1="490" x2="490" y1="155" y2="187" class="tick"/>
+<line x1="506" x2="506" y1="155" y2="187" class="tick"/>
+<line x1="522" x2="522" y1="155" y2="187" class="tick"/>
+<line x1="538" x2="538" y1="155" y2="187" class="tick"/>
+<line x1="554" x2="554" y1="155" y2="187" class="tick"/>
+<line x1="570" x2="570" y1="155" y2="187" class="tick"/>
+<line x1="586" x2="586" y1="155" y2="187" class="tick"/>
+<line x1="602" x2="602" y1="155" y2="187" class="tick"/>
+<line x1="618" x2="618" y1="155" y2="187" class="tick"/>
+<line x1="634" x2="634" y1="155" y2="187" class="tick"/>
+<line x1="650" x2="650" y1="155" y2="187" class="tick"/>
+<line x1="666" x2="666" y1="155" y2="187" class="tick"/>
+<line x1="682" x2="682" y1="155" y2="187" class="tick"/>
+<line x1="698" x2="698" y1="155" y2="187" class="tick"/>
+<line x1="714" x2="714" y1="155" y2="187" class="tick"/>
+<line x1="730" x2="730" y1="155" y2="187" class="tick"/>
+<line x1="746" x2="746" y1="155" y2="187" class="tick"/>
+<line x1="762" x2="762" y1="155" y2="187" class="tick"/>
+<text x="28" y="238" class="b ink">Both</text><text x="28" y="257" class="mut">Short read</text>
+<rect x="180" y="220" width="26" height="42" rx="3" class="photo"/>
+<rect x="340" y="220" width="26" height="42" rx="3" class="on"/>
+<rect x="500" y="220" width="26" height="42" rx="3" class="photo"/>
+<rect x="628" y="220" width="26" height="42" rx="3" class="photo"/>
+<line x1="218" x2="218" y1="230" y2="262" class="tick"/>
+<line x1="234" x2="234" y1="230" y2="262" class="tick"/>
+<line x1="250" x2="250" y1="230" y2="262" class="tick"/>
+<line x1="266" x2="266" y1="230" y2="262" class="tick"/>
+<line x1="282" x2="282" y1="230" y2="262" class="tick"/>
+<line x1="298" x2="298" y1="230" y2="262" class="tick"/>
+<line x1="314" x2="314" y1="230" y2="262" class="tick"/>
+<line x1="330" x2="330" y1="230" y2="262" class="tick"/>
+<line x1="378" x2="378" y1="230" y2="262" class="ton"/>
+<line x1="394" x2="394" y1="230" y2="262" class="ton"/>
+<line x1="410" x2="410" y1="230" y2="262" class="ton"/>
+<line x1="426" x2="426" y1="230" y2="262" class="ton"/>
+<line x1="442" x2="442" y1="230" y2="262" class="ton"/>
+<line x1="458" x2="458" y1="230" y2="262" class="ton"/>
+<line x1="474" x2="474" y1="230" y2="262" class="ton"/>
+<line x1="490" x2="490" y1="230" y2="262" class="ton"/>
+<line x1="538" x2="538" y1="230" y2="262" class="tick"/>
+<line x1="554" x2="554" y1="230" y2="262" class="tick"/>
+<line x1="570" x2="570" y1="230" y2="262" class="tick"/>
+<line x1="586" x2="586" y1="230" y2="262" class="tick"/>
+<line x1="602" x2="602" y1="230" y2="262" class="tick"/>
+<line x1="618" x2="618" y1="230" y2="262" class="tick"/>
+<line x1="666" x2="666" y1="230" y2="262" class="tick"/>
+<line x1="682" x2="682" y1="230" y2="262" class="tick"/>
+<line x1="698" x2="698" y1="230" y2="262" class="tick"/>
+<line x1="714" x2="714" y1="230" y2="262" class="tick"/>
+<line x1="730" x2="730" y1="230" y2="262" class="tick"/>
+<line x1="746" x2="746" y1="230" y2="262" class="tick"/>
+<line x1="762" x2="762" y1="230" y2="262" class="tick"/>
+<text x="180" y="308" text-anchor="middle" class="mut">2008</text>
+<text x="276" y="308" text-anchor="middle" class="mut">2011</text>
+<text x="372" y="308" text-anchor="middle" class="mut">2014</text>
+<text x="468" y="308" text-anchor="middle" class="mut">2017</text>
+<text x="564" y="308" text-anchor="middle" class="mut">2020</text>
+<text x="660" y="308" text-anchor="middle" class="mut">2023</text>
+<text x="756" y="308" text-anchor="middle" class="mut">2026</text>
+<line x1="386" x2="386" y1="56" y2="288" class="want"/>
+</svg>
