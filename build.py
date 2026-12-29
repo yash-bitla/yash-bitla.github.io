@@ -35,6 +35,8 @@ class Post:
     summary: str
     draft: bool
     category: str
+    image: str  # link preview, 1200 x 630. Empty: the picture of the site
+    image_alt: str
     html: Markup
 
 
@@ -61,6 +63,8 @@ def load_post(path: Path) -> Post:
         summary=meta["summary"],
         draft=meta.get("draft", "false").lower() == "true",
         category=meta.get("category", "Engineering"),
+        image=meta.get("image", ""),
+        image_alt=meta.get("image_alt", ""),
         html=Markup(html),
     )
 
