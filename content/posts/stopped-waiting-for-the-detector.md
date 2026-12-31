@@ -1,108 +1,49 @@
 ---
-title: My object detector was too slow for live video. So I stopped waiting for it.
+title: I stopped waiting for my object detector
 date: 2026-10-09
-summary: A tracker that waits for a slow detector shows boxes that are 100 ms late. Running the detector in the background, with optical flow in between, cut that to 5 ms and scored higher.
+summary: My person detector was too slow for live video, so I ran it in the background. That helped only after I corrected its late boxes, and making the model faster helped more.
 ---
 
-A camera at 30 frames a second gives you a new frame every 33 ms. The object detector I wanted to use takes about 80 ms on my laptop CPU. So by the time it finishes one frame, the camera has moved on by two more.
-
-Most tracking code ignores this. It runs the detector on every frame and assumes the detector keeps up. On recorded video that is fine, because the video waits. On a live stream, the world does not wait, and the boxes you draw are for where people were, not where they are.
-
-I built [leantrack](https://github.com/yash-bitla/leantrack) to answer one question: if the detector is a limited resource, when should it run, and what does each choice cost in accuracy?
+My person detector takes about 80 ms a frame on my laptop CPU. A camera at 30 frames a second sends a new frame every 33 ms. If the program waits for the detector, its boxes show where people were, about 100 ms ago. Running the detector in the background fixed that, but only after I moved its late boxes to where people are now. Then a faster version of the same model, in a plain loop that waits, beat the whole background design.
 
 ![Two views of the same street. On the left the boxes trail behind the people. On the right they stay on them.](/img/leantrack-demo.gif)
 
-On the left, the loop waits for the detector, so the boxes are behind the people. On the right, the detector runs in the background and the boxes stay on them. Same detector, same video.
+On the left, the program waits. On the right, the detector runs in the background. Same detector, same video. The footage is from [MOT17](https://motchallenge.net/data/MOT17/), a public set of street videos with every person labelled.
 
-## The setup
+I built [leantrack](https://github.com/yash-bitla/leantrack) to measure this. It follows each person through a video and tries to keep the same ID on them. I scored it on the seven MOT17 training videos with HOTA, a score from 0 to 100 that rewards both finding people and keeping their IDs.
 
-A tracker does two jobs. The **detector** finds people in one frame. The **tracker** connects those detections across frames, so that person 7 stays person 7.
+The camera here is simulated. Frames arrive on a simulated clock, using detector times I measured on an Apple M3 Pro CPU. An output counts for a frame only if it is ready before the next one arrives.
 
-- **Data:** the MOT17 training set, seven street sequences.
-- **Detector:** YOLOX-s through ONNX Runtime, on the CPU of an Apple M3 Pro.
-- **Metric:** HOTA, which runs from 0 to 100 and rewards both finding people and keeping their identities.
+| Detector | How it runs | HOTA |
+|---|---|---:|
+| YOLOX-s | Program waits | 32.9 |
+| YOLOX-s | Background, late boxes corrected | 34.5 |
+| YOLOX-s | Background, late boxes used as they are | 31.6 |
+| YOLOX-m (larger) | Background, late boxes corrected | 33.0 |
+| YOLOX-s, 8-bit | Program waits | 36.4 |
 
-Two cautions before any numbers. First, my detector has general-purpose weights and was never trained on this dataset, so the absolute scores are low. The comparisons between configurations are the result. Second, I wrote the tracker core myself, so I checked it against a known implementation first: on the same detections it scores 47.11 HOTA against 47.32 for BoxMOT's ByteTrack. Close enough that the experiments after it mean something.
+Each row is one run on one laptop. Changing only the detector's timing moves HOTA by about 0.7, so I treat smaller gaps between these rows as noise. The detector has general-purpose weights and was never trained on MOT17, so read the scores against each other and not against published ones.
 
-## First idea: run the detector less often
+## A late box needs correcting
 
-The obvious move is to run the detector on every Nth frame and let the tracker predict the frames in between.
+In the background design, every frame gets an answer without waiting. Between detector results, the tracker moves the boxes with optical flow, which follows small patches of the image from one frame to the next. The mean delay drops from 101.4 ms to 5.1 ms.
 
-| Detector runs on | Mean time per frame | HOTA |
-|---|---:|---:|
-| Every frame | 79.8 ms | 37.5 |
-| Every 3rd frame | 26.7 ms | 36.0 |
-| Every 5th frame | 16.1 ms | 33.0 |
-| Every 10th frame | 8.1 ms | 28.9 |
+The detector's own results still arrive about three frames late. If I use those boxes as they are, the score is 31.6, below the 32.9 I get by waiting. If I first use optical flow to move them forward to the current frame, it is 34.5.
 
-Skipping two frames out of three cuts the mean time by 67% and costs 1.5 points. That is a good trade. Past that, accuracy falls quickly.
+That comparison is for YOLOX-s. With the slower YOLOX-m, even uncorrected boxes beat waiting, 28.6 to 26.8, but correcting them still added 4.4 points.
 
-There is a catch in this table that the mean hides. The slowest frames did not get faster: the 99th percentile stayed near 80 ms at every interval. A frame that runs the detector costs what it always cost. A fixed interval improves your average and does nothing for your worst case.
+## The bigger model lost
 
-## Second idea: watch the pixels between detector runs
+When time does not count, the larger YOLOX-m beats YOLOX-s, 40.0 to 37.5. On the simulated live stream, with both in the background, it loses, 33.0 to 34.5. Its results are about five frames old when they arrive, against about three for YOLOX-s. The extra accuracy did not make up for the extra delay.
 
-Between detector runs, the tracker is guessing. It assumes each person keeps moving the way they were. I added optical flow, which follows small patches of the image from one frame to the next, and gave that motion to the tracker as a measurement.
+Smaller is not always better, though. YOLOX-tiny is fast enough to keep up with the camera, and it scored 31.9.
 
-![HOTA against mean frame time, with and without optical flow. The line with optical flow is higher, and the gap grows at long intervals.](/img/leantrack-interval.png)
+## A faster model beat the scheduling
 
-It costs less than 2 ms a frame. The gain grows with the interval: 0.3 points at every 3rd frame, 3.2 points at every 10th, 6.7 points at every 20th. It also cut identity switches by a third to a half. With flow, detecting every 10th frame is almost as good as detecting every 5th frame without it.
+Quantization stores a model's numbers with less precision so that it runs faster. I converted YOLOX-s to 8-bit integers. It became 2.8 times faster, about 28 ms a frame, and lost 1.0 point when time does not count.
 
-## The real problem: a live stream
+On average it now fits between two camera frames. In a plain loop that waits, it scored 36.4, which is 1.9 points above my background design with the original model. The speedup depends on the processor, and I tried only this one.
 
-Everything above processes every frame and ignores the clock. So I simulated one. Frames arrive at the camera's rate, and an output only counts if it is ready before the next frame arrives.
+So if I started again, I would try to make the detector faster first. If it still could not keep up with the camera, I would move it to the background and correct its late boxes.
 
-I compared three loops:
-
-- **Blocking.** Wait for the detector, then take the newest frame. Frames in between are dropped.
-- **Background.** The detector runs in its own thread. Every frame gets an output from the tracker and optical flow. When a detector result arrives it is a few frames old, so optical flow moves those boxes forward to the current frame before the tracker uses them.
-- **Background, no correction.** The same, but the stale boxes are used as they are.
-
-| Loop | Mean output latency | HOTA |
-|---|---:|---:|
-| Blocking | 101.4 ms | 32.9 |
-| Background | 5.1 ms | 34.5 |
-| Background, no correction | 2.8 ms | 31.6 |
-
-The background loop answers about 20 times sooner (101.4 / 5.1 = 19.9) **and** scores 1.6 points higher. It is faster and better, which does not happen often.
-
-The third row is the part I would have got wrong without measuring. A detection that arrives three frames late describes where people were three frames ago. Use it as it is and the score drops 2.9 points, below even the blocking loop. Moving the late boxes forward with optical flow is what makes the background design work.
-
-## Two results I did not expect
-
-**The biggest model was not the best one.** Offline, the larger YOLOX-m beats YOLOX-s, 40.0 to 37.5. On the live stream, in the background loop, it loses: 33.0 to 34.5. Its results arrive five frames old instead of three, and a better answer about the distant past is worth less than a decent answer about the recent past.
-
-**A faster model beat a smarter schedule.** I quantized YOLOX-s to 8-bit integers. That made it 2.8 times faster and cost 1.0 point offline. On the live stream it now fit inside one frame period, and a plain blocking loop with the quantized model scored 36.4, which is 1.9 points better than my careful background loop with the original model. All the scheduling work was worth less than making the detector fast enough to not need it.
-
-## What did not work
-
-These are in the repository, because they changed the design.
-
-**Triggering the detector when the tracker looks unsure.** This seemed like the smart version of a fixed interval. I built two uncertainty signals, and they really do predict a bad box: when flow reliability was low, the box was wrong 78% of the time, against 16% when it was high. But running the detector at those moments did not fix the box. The trigger landed within half a point of a fixed interval, or below it. My guess is that low reliability often means the person is hidden, and a detector cannot see a hidden person either. I did not test that.
-
-**Predicting which boxes are wrong.** A small model on eight features reached an AUC of 0.73. One of those features alone reached 0.71. And its probabilities were off on scenes with a moving camera, so filtering on them made the score worse.
-
-**The background loop for a fast detector.** If the detector already fits in the frame period, moving it to the background just makes its answer one frame late. A blocking loop was 0.6 points better. I added a frame budget for this: wait for the detector only if it is expected to finish in time.
-
-## One more thing: getting a lost person back
-
-When someone walks behind a pole, the tracker loses them. When they come out, do they get their old identity back?
-
-![Share of tracks that recover against the length of the gap, for four methods. The two appearance methods stay far above the two without appearance.](/img/leantrack-occlusion.png)
-
-With position alone, 16% of tracks recovered after a 30-frame gap. Comparing appearance as well raised that to 57%. The surprise was how little was needed: a plain color histogram matched a neural re-identification network for gaps up to 30 frames, at a small fraction of the cost (0.07 ms a box against 1.6 ms). The network only pulled ahead on longer gaps.
-
-And then the honest part: on the standard benchmark with strong detections, this changed the overall score by less than 0.1. The capability is real and the benchmark does not reward it.
-
-## What I took from this
-
-- **Do not wait for a slow detector.** Run it in the background and keep the tracks moving with optical flow.
-- **Correct late results.** A stale detection used as fresh is worse than no background thread at all.
-- **Make the model faster before you make the schedule smarter.** Quantization beat everything else I tried.
-- **Choose the model for the stream, not for the leaderboard.** The best offline model was not the best live one.
-- **Keep the results that failed.** Half of what I expected to work did not, and that is the more useful half.
-
-## Limits
-
-One laptop CPU, one run per configuration, no GPU and no small device. The live stream experiments use a simulated clock with measured timings, not a real camera. Changing the detector timing alone moves HOTA by about 0.7 on a live stream, so smaller differences between two live configurations are noise.
-
-The code, every table, and eight short design records are in the [repository](https://github.com/yash-bitla/leantrack).
+The idea of scoring a result against the moment it arrives comes from [Towards Streaming Perception](https://arxiv.org/abs/2005.10420), and my results agree with that work. The code, the full tables and the other experiments, including the ones that failed, are in the [repository](https://github.com/yash-bitla/leantrack).
