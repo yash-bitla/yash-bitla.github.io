@@ -112,7 +112,8 @@ summary = "Plans routes and charging schedules for a fleet of battery-limited dr
 result = "Plans finish about 41% sooner than the DARP + STC approach it replaces, on 60 seeded instances, and a separate validator checks every plan."
 stack = "Python · Numba · FastAPI · React"
 
-# Papers, newest first. `short` is the text on the home page.
+# Papers, newest first. The home page shows the first 3, with `short` and `venue`.
+# /research/ shows all of them, with the full title, authors and conference.
 [research]
 line = "computer vision research under Prof. Seon Ho Kim, currently studying how vision-language models locate street photos"
 
@@ -120,18 +121,24 @@ line = "computer vision research under Prof. Seon Ho Kim, currently studying how
 short = "Detectors and VLMs for disaster response"
 title = "Visual Intelligence for Resilient Cities: Constraint-Aware Orchestration of Detectors and VLMs for Urban Disaster Understanding"
 venue = "IEEE Big Data 2026"
+authors = "Tejas Rajurkar, Abdullah Alfarrarjeh, Nealson Setiawan, Minkyung Kim, Yash Bitla, Seon Ho Kim"
+conference = "IEEE International Conference on Big Data, to appear"
 
 [[publications]]
 short = "Monitoring urban streets with deep learning"
 title = "Monitoring Urban Streets Using Deep Learning with Geo-Referenced Images"
 url = "http://bic-conference.org/2024/02_BIC_2024_Programbook_20240812_7.pdf"
 venue = "BIC 2024"
+authors = "Yash Bitla, Harshita Poojary, Seon Ho Kim"
+conference = "8th International Conference on Big Data, IoT, and Cloud Computing, Hanoi"
 
 [[publications]]
 short = "Detecting and counting homeless encampments"
 title = "Object Detection and Counting Challenges in Real Street Monitoring: Case Study of Homeless Encampments"
 url = "https://ieeexplore.ieee.org/abstract/document/10222473"
 venue = "IEEE ICIP 2023"
+authors = "Yash Bitla, Abdullah Alfarrarjeh, Seon Ho Kim, Utkarsh Baranwal"
+conference = "IEEE International Conference on Image Processing"
 
 # Open source page (/oss/). Data comes from GitHub at build time.
 [oss]

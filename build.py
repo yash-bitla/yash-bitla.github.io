@@ -26,6 +26,7 @@ ROOT = Path(__file__).parent
 DIST = ROOT / "dist"
 HOME_PROJECTS = 5  # the home page shows this many, and /projects/ shows all of them
 HOME_POSTS = 3  # the same for posts and /blog/
+HOME_PAPERS = 3  # the same for papers and /research/
 
 
 @dataclass(frozen=True)
@@ -93,7 +94,9 @@ def build(drafts: bool = False) -> None:
         html = env.get_template(template).render(site=site, posts=posts, **context)
         target.write_text(html, encoding="utf-8")
 
-    render("index.html", "index.html", home_projects=HOME_PROJECTS, home_posts=HOME_POSTS)
+    render("index.html", "index.html", home_projects=HOME_PROJECTS, home_posts=HOME_POSTS,
+           home_papers=HOME_PAPERS)
+    render("research.html", "research/index.html")
     render("projects.html", "projects/index.html")
     render("404.html", "404.html")
     render("oss.html", "oss/index.html", oss=oss.load(ROOT, site.get("oss", {})))

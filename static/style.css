@@ -209,8 +209,10 @@ main p, main li { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
   line-height: calc(var(--fs-title) * 1.7);  /* the height of one title line */
   padding-top: 0.08rem;                      /* lines up the smaller text with the title baseline */
 }
+.intro { margin: 0 0 2rem; }
 .post-list.with-summary li { margin-bottom: 1.75rem; }
 .post-list a { font-size: var(--fs-title); font-weight: 600; color: var(--heading); text-decoration: none; }
+.post-list .name { font-size: var(--fs-title); font-weight: 600; color: var(--heading); }
 .post-list a:hover { text-decoration: underline; }
 .post-list p { clear: both; margin: 0.25rem 0 0; color: var(--muted); }
 /* A long title wraps in its own column, and the category and date stay on the first line.
@@ -265,6 +267,8 @@ blockquote { margin: 1.5rem 0; padding-left: 1rem; border-left: 2px solid var(--
   h1, h3, main .meta, .project p.meta, .post-list li {
     text-align: justify; hyphens: auto; -webkit-hyphens: auto;
   }
+  /* Paper titles have long words, so justified lines would leave wide gaps. */
+  .papers li, .papers li p, main .papers .meta { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
   /* The category and date go under the title, like the authors under a paper. */
   .post-list time { display: block; margin: 0.15rem 0 0; padding: 0; line-height: 1.5; }
 }

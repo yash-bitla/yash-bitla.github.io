@@ -24,9 +24,10 @@
   <summary>At USC, I research <span>how models see cities</span></summary>
   <p>{{ site.research.line }}</p>
   <ul>
-    {% for paper in site.publications %}
+    {% for paper in site.publications[:home_papers] %}
     <li>{{ name(paper.short, paper.url, paper.title) }}<span class="side">{{ paper.venue }}</span></li>
     {% endfor %}
+    <li><a class="all" href="/research/">All papers →</a></li>
   </ul>
 </details>
 
