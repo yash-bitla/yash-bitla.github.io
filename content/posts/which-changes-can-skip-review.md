@@ -13,7 +13,7 @@ That comes from replaying four common rules on 15,687 changes to PyTorch and cou
 1. **Documents only:** no human review. Automated checks are enough.
 2. **Small changes:** a quick human look, with an AI reviewer first. Keep the person until your own numbers say otherwise.
 3. **Sensitive files:** always a person who knows that area, because of how bad a failure could be.
-4. **Large or wide changes:** agree on the spec before anyone writes code, and name the person who has to challenge it. The code review then checks the code against the spec. This step is my opinion more than a result, and I argue for it in [a separate post](/blog/review-the-plan/).
+4. **Large or wide changes:** agree on the spec before anyone writes code, and name the person who has to challenge it. The code review then checks the code against the spec. This step is my opinion more than a result. Changing the scope in a document costs a paragraph, and by the time the pull request is open the big decisions are already built in.
 
 Then measure it on your own history. Take the changes that later had to be undone or fixed, and work out what share of them your rule let through. Divide that by the share of all changes it skipped. A rule that picks changes at random scores 1.0, and lower is better.
 
