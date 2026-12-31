@@ -1,95 +1,59 @@
 ---
-title: I went looking for overlapping bugs in PyTorch. Most broken tests had no bad commit I could find.
+title: The tool I decided not to build
 date: 2026-12-24
-summary: I wanted to build a tool for the moment when several bad commits break the same test. Before building it, I checked how often that happens. In 92 days of PyTorch history it was 1.7% of the time, so I stopped.
+summary: I planned a tool for the moment when several bad changes break the same test. First I wrote down how common that had to be: 10%. In 92 days of PyTorch history I found 1.7%, so I stopped.
 ---
 
-On 15 July 2026, one of PyTorch's distributed test jobs broke. A commit at 17:14 UTC caused it. At 17:37 a second commit landed and broke a different test in the same job. The job's status did not change, because it was already red.
+I had a tool planned, and I stopped before I built it. It was meant for the moment when several bad code changes break the same test at once. Before I had any result, I wrote down how common that had to be for the tool to be worth building: at least 10% of the times a test broke. In the first project I checked, PyTorch, I could show it for 1.7%.
 
-At 18:34 the first commit was reverted. The job stayed red. At 19:08 the second one was reverted, and the job passed. In between, 24 commits in a row had a failing result.
+## The idea
+
+Large software projects run automatic tests on the changes that people merge. When a test fails, someone finds the change (the commit) that broke it and undoes it, which is called a revert. The test passes again and everyone moves on.
+
+That gets harder with two bad changes. On 15 July 2026, a change merged into PyTorch at 17:14 UTC broke a group of tests that run together, called a test job. At 17:37 a second change broke another test in the same job. Nobody could see that from the job's status, because it was already failing.
+
+At 18:34 the first change was reverted, and the job still failed. It passed only after the second revert, at 19:08.
 
 ![Two bad commits overlap. Reverting the first one at 18:34 does not fix the job. It passes only after the second revert at 19:08.](/img/overlapping-bugs/timeline.svg)
 
-I call this an **overlap**: two or more bad commits keep the same test job red at the same time. It is a nasty case. You find a culprit, you revert it, and nothing gets better.
+I call this an overlap. You find a culprit, you undo it, and nothing gets better.
 
-I thought this would become common. Coding agents help people merge more code, and if commits land faster than the tests can run, more bad ones should pile up between two test runs. So I planned a tool that would untangle them. It would look at all the failures together, decide which test to run next, and name every bad commit.
+I thought overlaps would become common. Coding agents help people merge more code, and if changes land faster than the tests can run, more bad ones should pile up together. My tool would look at all the failures at once, decide which test to run next, and name every bad change.
 
-Then I made myself answer a cheaper question first: **does this happen often enough to matter?**
+## The rule
 
-## Three questions, in order
+The cheaper question was whether this happens often enough to matter. I wrote the rule before I had a number: in at least two of five large open-source projects, at least 10% of the broken periods must have two or more bad changes. If not, I stop.
 
-I wrote down three checks before I had any result. Failing one meant stopping.
+The 10% was my own line, not a standard. I fixed it in advance so that I could not move it later.
 
-1. **Is the problem common?** In at least two of five large open-source projects, at least 10% of the broken periods must have two or more bad commits.
-2. **Is my tool better?** It must find the bad commits with at least 25% less test time than the best existing method.
-3. **Is an agent better still?** If an agent can repair the build without knowing who broke it, maybe nobody needs to find the culprit.
+## The result
 
-The 10% is my own line, not a standard. I picked it in advance so that I could not move it later.
+I took 92 days of PyTorch's public test results, from July to the start of October 2026. After I counted failures with the same cause once, there were 298 broken periods. To find the bad changes, I matched the periods with later reverts and fixes, then checked the evidence for each possible overlap.
 
-I only got through part of the first question. This post is about what I found there.
+Five held up. 5 ÷ 298 = 1.7%. To reach 10%, I needed 30.
 
-## How to count overlaps
+There was one good reason to doubt that number. For 222 of the 298 periods, I found no bad change at all. If those were hiding overlaps, 1.7% was far too low.
 
-PyTorch publishes the result of every test job on every commit. I downloaded 92 days of it, from 2 July to 1 October 2026: 402,233 results from 302 test jobs.
+So I took a random 50 of the 222 and had two AI agents read the logs separately, with the same written rules. They agreed on the number of bad changes in all 50. In 48, they could not trace the failure to any change. The logs showed things like tests that ran out of time, machines that lost their connection, and tests that fail at random. One period had one bad change, and one had three.
 
-A **red period** starts when a job fails on two commits in a row, and it ends when the job passes on two in a row. There were 707. One bad commit often breaks several jobs at once, so I counted periods with the same cause once. That left **298**.
+If those 50 stand for all 222, the share of overlaps is somewhere between 0.7% and 6.8%. Even the top of that range is below my line.
 
-To find the bad commits I used the project's own history. When a commit breaks something, someone usually reverts it, and the revert names it. If a reverted commit landed just as a job turned red, or its revert landed just as the job turned green, I linked the two.
+## The part where I wanted to argue
 
-Timing alone can fool you, so I also checked the evidence. For each overlap, the error in the log or the revert discussion had to show that this commit broke this job.
+With 1.7% in front of me, it was tempting to say that 10% was too strict. But I had picked 10% when I did not know the answer, and the rule was already written down. There was nothing to argue about.
 
-## The answer: 1.7%
+The rule did not make the whole decision. PyTorch was one project of five, and I stopped before I had a number for any of the others. Two of the other four could still have passed. So stopping was a choice, not a proof. The first result was far below the line, each new project needed its own careful work, and I no longer believed in the answer I was hoping for.
 
-The timing gave 6 overlaps. One of them fell apart when the evidence was checked: the same error continued after one of the two commits was reverted. That left 5.
+My example from 15 July did not help the case either. PyTorch already has a bot, [autorevert](https://github.com/pytorch/test-infra/tree/main/aws/lambda/pytorch-auto-revert), and it asked for both of those reverts, [the first](https://github.com/pytorch/pytorch/pull/185236#issuecomment-4984030130) 77 minutes after the change landed and [the second](https://github.com/pytorch/pytorch/pull/189817#issuecomment-4984321542) 89 minutes after. A cleverer tool might have saved some time. I never built mine, so I cannot say how much.
 
-5 ÷ 298 = 1.7%. I needed 10%.
+## How far to trust the number
 
-![Of 298 red periods, 222 had no known bad commit, 71 had one, and 5 had two or more. Of 50 unexplained periods that were read, 25 were timeouts, 14 were machine or network problems, 9 were flaky tests and 2 were real code problems.](/img/overlapping-bugs/red-periods.svg)
+This is three months of one project, and it says nothing about a company that merges ten times as fast. Reverts only show the bad changes that people noticed and undid. AI agents wrote much of the analysis code as well as reading the logs, and the two readers shared a temporary folder for a while, so their readings were not fully independent. Of the 50 periods they read, 34 came from jobs on AMD GPUs, so that sample says a lot about those machines.
 
-But look at the largest bar. For 222 of the 298 periods, no revert or fix explained the failure. If those were hiding overlaps, my number would be far too low.
+The definition matters too. In some of the 50, the readers saw two different errors with no change to blame for either (one reader noted 8 such periods, the other 14). I did not count those as overlaps. A looser definition could change the result.
 
-So I took a random 50 of them and had the logs read. Two AI agents did this separately, with the same written rules, and neither knew what result would count as a pass. They agreed on the number of bad commits in all 50.
+## What I would do sooner
 
-- **48 were not traced to any commit.** They were jobs that ran out of time, machines that lost their connection, and tests that fail at random.
-- **1 had one bad commit.**
-- **1 had three.**
+I would read the failures before designing the fix. An afternoon with 50 logs would have told me most of this, and I had planned for five projects before I read one.
 
-If I let those 50 stand for all 222, the share of overlaps is somewhere between 0.7% and 6.8%. The top of that range is still below 10%.
-
-I went looking for tests with too many culprits. Most of the time, I could not find even one.
-
-## Somebody already handles the case I started with
-
-Remember the two commits from 15 July? PyTorch has a bot called [autorevert](https://github.com/pytorch/test-infra/tree/main/aws/lambda/pytorch-auto-revert). It asked for both reverts, [the first](https://github.com/pytorch/pytorch/pull/185236#issuecomment-4984030130) 77 minutes after that commit landed and [the second](https://github.com/pytorch/pytorch/pull/189817#issuecomment-4984321542) 89 minutes after. It worked through the overlap one commit at a time.
-
-So even in a clean example of my problem, the existing tool did fine. A cleverer one might have saved some time. I doubt it would have changed the outcome.
-
-## Why I stopped
-
-PyTorch was one of five projects. The other four were LLVM, Chromium, Firefox and TensorFlow. I had started to download three of them, and I stopped before I had a number for any.
-
-This was a choice, not a proof. Two of those four could still have passed. But the first result was far below the line, each new project needed its own careful work, and I no longer believed in the answer I was hoping for.
-
-## What I did not test
-
-- **Whether my tool would beat existing methods.** I never built it.
-- **Whether an agent would do it faster.** I never ran that comparison either.
-- **Different tests broken by different commits at the same time.** I only counted this on the side. It happened at 49 moments in the 92 days. That may be the more common kind of overlap, but it is also the easier kind, because each test still points to its own culprit.
-
-## Limits
-
-- This is one project and three months. It says nothing about a company that merges ten times as fast.
-- Reverts are a biased source. They show the bad commits that people noticed and undid.
-- Some unexplained periods had two different errors and no commit to blame for either. The two readers noted this in 8 and 14 of the 50. I did not count them as overlaps, because I was looking for bad commits. With a looser definition, the result could change.
-- 34 of the 50 periods came from jobs on AMD GPUs, so the unexplained group says a lot about those machines.
-- AI agents wrote much of the analysis code and read the logs. They also shared a temporary folder for a while, so the two readings were not fully independent. In 6 of the 50 periods they named a different type of cause, for example flaky test or machine problem. The chart shows the first reader's labels.
-
-## What I would do differently
-
-**Look at the failures before designing the fix.** An afternoon with 50 logs would have told me most of this. I planned for five projects before I had read one.
-
-**Write the stopping rule first.** With 1.7% in front of me, it was tempting to argue that 10% was too strict. The rule was already written down, so there was nothing to argue about.
-
-It also left me with a better question. If most red tests have no bad commit behind them, finding the culprit is the second step. The first step is knowing whether there is one. **Can an agent look at a failed test and tell a real bug from a false alarm, faster and more reliably than running it again?**
-
-That is what I want to try next.
+Those logs also left me with a different question. My tool assumed that a broken test has a bad change behind it, and most of the time I could not find one. So can an agent look at a failed test and tell a real bug from a false alarm, faster and more reliably than running the test again?
