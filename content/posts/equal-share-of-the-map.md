@@ -1,99 +1,57 @@
 ---
-title: In 2020 we gave every drone an equal share of the map. That was the mistake.
+title: An equal share of the map is an unequal share of the work
 date: 2026-10-09
-summary: I rebuilt a hackathon project six years later and benchmarked it against the original. Planning one route first and splitting it afterwards finished 41% sooner.
+summary: I gave an old drone planner better paths with half the turns, and it got no faster. Planning one route first and splitting it afterwards cut the finish time by 41% on average.
 ---
 
-In 2020, my team built a drone route planner for a hackathon. The problem came from ISRO: given an area to map, a fleet of drones, their battery range, and the locations of charging stations, plan the routes so that the whole area is photographed in the shortest time.
+In 2020 my team built a drone route planner for a hackathon. It split the map into equal regions, one for each drone, and planned a path inside each region. Six years later I rebuilt it, and as a test I gave that old even split much better paths. The drones made half as many turns, and they finished no sooner.
 
-The idea looks obviously fair. Divide the map into equal regions, one per drone. Plan a path through each region. Add recharging stops where the battery runs out.
-
-Six years later I rebuilt it from scratch, and kept a faithful copy of the old approach to race against. The new planner finishes about 41% sooner. Most of that gain comes from undoing the very first decision we made.
-
-The code is in [drone-coverage-planner](https://github.com/yash-bitla/drone-coverage-planner).
+What worked was changing the split. The new planner draws one route over the whole map first, and only then cuts it into flights. On average it finishes in 41% less time than the 2020 approach.
 
 ![Animated replay of a four-drone plan: coverage lanes over a city map, with a schedule chart below](/img/drone-demo.gif)
 
-## What we are actually minimizing
+## Half the turns, same finish
 
-The goal is **makespan**: the time until the last drone lands with every part of the area photographed.
+The problem came from ISRO, the Indian space agency. Given an area, a fleet of drones, their battery range and the locations of charging stations, photograph the whole area in the shortest time. The clock stops when the last drone lands. Each station charges one drone at a time, so the others wait on the ground.
 
-That one word, *last*, is the whole problem. It does not matter how fast three drones finish if the fourth is still out. The rules that make this hard:
+The path method we used in 2020 turns at almost every cell of the map, and a drone has to slow down to turn. My new planner flies straight lanes, like mowing a lawn, and it won easily. I assumed the win came from the lanes. To test that, I kept the even split and gave each drone straight lanes inside its region.
 
-- Every flight starts and ends at a charging station, and must fit in one battery.
-- A station charges one drone at a time. Everyone else waits on the ground.
-- Buildings taller than the flight altitude must be flown around.
+I ran three planners on 30 random areas, each with and without buildings to fly around. That makes 60 runs for each planner. These are the averages:
 
-## The original plan, and why it loses
+| Planner | Last drone lands | Turns |
+|---|---:|---:|
+| Even split, 2020 paths | 415 min | 607 |
+| Even split, straight lanes | 420 min | 309 |
+| One route, then split | 256 min | 139 |
 
-The 2020 version works in three steps: split the area evenly between the drones, build a path inside each region, then insert trips back to a charger wherever the battery would run out.
+The straight lanes helped on some areas and hurt on others, and the average barely moved. The drones flew about the same total distance as before, 330 km against 329 km. In my model charging time depends on distance, so they also needed about as much charging.
 
-The flaw is in the first step. An even split balances **area**. The objective is **time**. Those are not the same thing.
+## Why the even split loses
 
-Picture two regions of the same size. One sits next to a charging station. The other is on the far side of the map. The far drone spends a large part of every battery just commuting, so it needs more flights, more recharges, and more time. It finishes last, and the last drone sets the score. An equal share of the map is an unequal share of the work.
+An even split balances area. The goal is time.
 
-There were smaller problems too. Recharging was bolted on after the paths were fixed, so it could never influence them. The path-building method turns at almost every cell, and a drone has to slow down to turn. And nothing modeled the queue at a charger, so two drones could plan to charge at the same pad at the same time.
+Picture two regions of the same size. One is next to a charging station and the other is on the far side of the map. The far drone spends a large part of every battery flying out and back. It needs more flights and more charging, so it finishes last, and the last drone sets the score. Neater lanes inside its region do not make the region any closer.
 
-## The rebuild: route first, split second
+## Route first, split second
 
-The new planner turns the order around. It is an old idea from vehicle routing, usually called route-first, cluster-second.
+The new planner turns the order around. This is an old idea from vehicle routing, called route-first, cluster-second.
 
-1. **Route.** Ignore the drones and the batteries. Plan one long tour that covers the whole area in straight lanes, like mowing a lawn. Rotate the lanes to run along the narrow direction of the area, which gives the fewest lanes and so the fewest U-turns.
-2. **Split.** Cut that tour into flights that each fit in one battery, including the trip from a station and back. A dynamic program finds the cheapest set of cuts. For a given tour this is provably the best split, and the tests check it against brute force.
-3. **Schedule.** Hand the flights to the drones, longest first. Each drone lands at the station where its charge will finish soonest, counting the queue already there.
+1. **Route.** Ignore the drones and batteries. Plan one long tour of straight lanes over the whole area.
+2. **Split.** Cut the tour into flights that each fit in one battery, including the trips from and to a station.
+3. **Schedule.** Give the flights to the drones, longest first. Each drone lands where its charge will finish soonest, counting the queue.
 
-Nothing here assigns a drone to a place. A drone just takes the next flight. If one part of the map is expensive to reach, that cost is shared across the fleet instead of landing on whoever was unlucky enough to be given that corner.
+No drone owns a region. When a drone is charged, it takes another flight that it can reach. If one corner of the map is expensive, the whole fleet shares that cost.
 
-Underneath all of it is one router: a visibility graph over the corners of the obstacles, which gives exact shortest paths around buildings. Every algorithm, old and new, gets its distances from the same router, so the comparison is fair.
+The new planner finished first on all 60 runs. The saving went from 10% on one area to 71% on another. The 41% is the average of those 60 savings, so every area counts equally. If you compare the average times in the table instead, you get 38%, because the slow areas weigh more.
 
-## The race
+The new planner changes the split and the schedule together, and I did not measure how much each one gives. When I swapped its careful split for a simple greedy one, it still saved about 36%. So I think most of the gain comes from dropping the fixed regions.
 
-I generated 30 random areas: irregular polygons with 8 to 15 sides, some with holes, with 1 to 4 stations and 2 to 8 drones. Each one runs with and without obstacles, so 60 instances.
+## Can you trust the race?
 
-| Planner | Mean makespan | Against the 2020 approach | Turns |
-|---|---:|---:|---:|
-| 2020 approach (even split) | 416 min | | 599 |
-| New planner (route, split, schedule) | 256 min | -42% | 134 |
+It is easy to win against your own old code. The 2020 original crashed in some cases and measured distance in degrees, so I re-implemented the approach with its bugs fixed and raced against that. All the planners use the same flight model and the same distances.
 
-Those are the numbers without obstacles. With obstacles it is 413 minutes against 256, which is 41% less. The new planner won on all 60 instances, and it plans each one in about a second.
+A separate checker also goes through every finished plan. It confirms that each cell is covered, each flight fits in its battery, no path crosses a building and no two drones share a charging pad. All the plans passed. The checker does use the same distance and flight-time code as the planners, so it would not catch a mistake there.
 
-A note on fairness, because it is easy to win a race against your own past self. The 2020 baseline here is a re-implementation with its bugs fixed. The original crashed in some cases and measured distance in degrees. Beating broken code proves nothing, so I fixed it first and then raced it.
+The areas are random polygons, not real survey sites. There is no wind, and drones are assumed to fly at separate altitudes so they never collide. I also cannot say how close the new plans are to the best possible. They average about 106% above my lower limit on the finish time, but that limit is loose, because it ignores turns and most of the flying to and from stations.
 
-## The experiment that changed my mind
-
-I assumed the win came from the path shape. Straight lanes have far fewer turns than the old method, 134 against 599, and turns cost time. So I ran a test: keep the even split from 2020, but give each drone my nice straight lanes inside its region.
-
-It had half the turns of the original. It was **no faster**. It landed within about one and a half percent of the original, a little better on one set of instances and a little worse on the other.
-
-That result is the reason this post has the title it does. Better paths inside a bad division of work do not help. The gain comes from dividing the work by time instead of by area.
-
-I also removed the other ideas one at a time, to see what each was worth:
-
-| Remove this | Percentage points of the gain lost |
-|---|---:|
-| The optimal split (use a greedy one) | about 5 points |
-| Rotating the lanes to the narrow direction | about 4 to 5 points |
-| Searching over the flight length | about 2 points |
-
-Even the weakest version was still about 36% faster than the 2020 approach. The details matter, but the structure matters most.
-
-## The part I trust most is not the planner
-
-It is the validator.
-
-A plan from any of these algorithms is a long list of timed waypoints, and a planner can produce a confident, wrong one. So a separate checker, which shares no logic with the planners, verifies every plan: every cell covered, every flight inside its battery range, every flight starting and ending at a station, no path through a building, no two drones on one charging pad at once.
-
-All 360 plans in the benchmark pass. Without that check I would not believe my own table. A faster plan is easy to produce if it is allowed to cheat.
-
-## What it does not prove
-
-- **It is not optimal, and I cannot say how close it is.** I compute a lower bound on the makespan, and the new planner lands about 100% above it. But the bound is loose: it ignores turns and most of the flying to and from stations. A big gap here does not mean the plan is bad. It means my bound is weak.
-- **The areas are synthetic.** They are random polygons, not survey sites.
-- **The physics is simple.** No wind, and drones are assumed to be separated by altitude, so they never collide.
-- **It slows down with many obstacles.** The router compares every pair of obstacle corners. A dense building layer needs simplifying first.
-
-## What I took from this
-
-The 2020 version was not lazy. Splitting the map evenly is a reasonable thing to do, and there is a well-known algorithm for it. The mistake was earlier and quieter: we picked the first step before we had looked hard at what we were minimizing. We balanced the thing that was easy to balance.
-
-Rebuilding something you made years ago is a strange exercise. You get to see exactly which of your old instincts were wrong, with a number attached.
+The code and the full results are in [drone-coverage-planner](https://github.com/yash-bitla/drone-coverage-planner).
