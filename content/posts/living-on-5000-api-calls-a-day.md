@@ -1,7 +1,6 @@
 ---
 title: Living on 5,000 API calls a day
 date: 2026-12-31
-draft: true
 summary: I simulated a service that depends on someone else's API. Without retries it nearly stopped, and the circuit breaker was worth having for a different reason than the one I built it for.
 ---
 
