@@ -22,7 +22,7 @@ I had changed the service twice and the result had not reacted. The one thing I 
 
 My load generator was a single Python process. I replaced it with four that share the work, and the false limit went away.
 
-In December I went back to see what had really happened. I ran the old single sender again, and next to it I ran a second, very small client. It sent one request at a time, about nine a second, to the same server at the same moment.
+In December I went back to see what had really happened. I ran the old single sender again, and next to it I ran a second, very small client. It sent one request at a time, about ten a second, to the same server at the same moment.
 
 At 350 requests a second, the two clients described two different servers:
 
