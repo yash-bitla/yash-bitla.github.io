@@ -84,6 +84,6 @@ I tested two cities, on my own computer, with a simulated network. The real inte
 
 The map leaves out things made of several parts, such as some lakes and large rivers. On some early dates the coastline has gaps, and there the page leaves the sea without color.
 
-I used AI agents to write the code and run the tests. I set each pass mark before its result existed, and the misses are in the repository next to the wins.
+I set each pass mark before its result existed, and the misses are in the repository next to the wins.
 
 The [code, the rules and all results](https://github.com/yash-bitla/map-time-machine) are on GitHub. You can also [build the map for your own city](https://github.com/yash-bitla/map-time-machine#make-your-own-data) with a free API key.
