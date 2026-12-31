@@ -60,7 +60,7 @@ h2 {
 h3 { font-size: var(--fs-title); margin: 0 0 0.35rem; color: var(--heading); }
 
 main p, main li { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
-.meta, .eyebrow, .post-list li, .plain li { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+.meta, .post-list li { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
 
 .site-header, .site-footer {
   display: flex;
@@ -84,41 +84,6 @@ main p, main li { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
   border-top: 1px solid var(--rule);
   color: var(--muted);
 }
-
-.hero { display: grid; grid-template-columns: 1fr 208px; gap: 3.5rem; align-items: start; }
-.hero p:last-child { margin-bottom: 0; }
-.hero strong { font-weight: 600; }
-.hero-text a { color: var(--heading); text-decoration: none; }
-.hero-text a:hover { text-decoration: underline; }
-.eyebrow {
-  margin: 0 0 0.6rem;
-  font-family: var(--sans);
-  font-size: var(--fs-label);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--accent);
-}
-.portrait {
-  width: 208px;
-  height: 208px;
-  margin-top: 0.4rem;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid var(--rule);
-  box-shadow: 0 0 0 5px var(--bg), 0 0 0 6px var(--rule);
-}
-
-h3 .company { color: var(--heading); }
-.tagline { margin: 0 0 0.5rem; font-size: 1.05rem; font-weight: 500; color: var(--accent); }
-.quip { margin: -0.4rem 0 1.25rem; font-size: 1.15rem; color: var(--muted); }
-.quip del { text-decoration-thickness: 2px; text-decoration-color: var(--accent); }
-.hero-side { display: flex; flex-direction: column; align-items: center; gap: 1.75rem; }
-.logos { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 18px; list-style: none; margin: 0; padding: 0; }
-.logos a { display: block; height: 34px; transition: transform 0.15s; }
-.logos a:hover { transform: translateY(-2px); }
-.logos picture { display: block; height: 100%; }
-.logos img { display: block; height: 100%; width: auto; border-radius: 6px; }
-
 
 .timeline { list-style: none; margin: 0; padding: 0 0 0 1.5rem; border-left: 1px solid var(--rule); }
 .timeline > li { position: relative; padding-bottom: 2.25rem; }
@@ -146,23 +111,37 @@ h3 .company { color: var(--heading); }
 .timeline h3 .company-note { font-size: var(--fs-small); font-weight: 600; color: var(--text); letter-spacing: 0; }
 .timeline p { margin: 0.5rem 0 0; }
 .timeline p.meta { margin-top: 0; }
-.highlights { margin-top: 1rem; border-bottom: 1px solid var(--rule); }
-.highlights details { border-top: 1px solid var(--rule); }
-.highlights summary { display: flex; align-items: baseline; gap: 0.9rem; padding: 0.6rem 0; cursor: pointer; list-style: none; font-family: var(--sans); }
-.highlights summary::-webkit-details-marker { display: none; }
-.highlights summary::before { content: "+"; flex: none; width: 0.9rem; color: var(--accent); font-weight: 600; }
-.highlights details[open] summary::before { content: "–"; }
-.highlights .h-title { flex: none; font-size: var(--fs-body); font-weight: 600; }
-.highlights .h-note { margin-left: auto; font-size: var(--fs-small); color: var(--muted); text-align: right; }
-.highlights summary:hover .h-title { color: var(--accent); }
-.highlights details p { margin: 0 0 0.9rem 1.8rem; font-size: var(--fs-body); }
+/* Home page. The block is as wide as its first line and sits in the middle of the window. */
+.home { width: fit-content; max-width: 100%; margin: 0 auto; padding: clamp(32px, 10vh, 110px) 0 40px; }
+.home h1 { margin: 0 0 0.7em; font-size: clamp(20px, 6.5vw, 60px); font-weight: 700; line-height: 1.3; letter-spacing: -0.03em; text-align: left; white-space: nowrap; }
+.home h1 img { display: inline-block; width: 1.5em; height: 1.5em; margin-right: 0.35em; border-radius: 50%; vertical-align: -0.4em; }
+.home del { color: var(--muted); text-decoration-color: var(--accent); text-decoration-thickness: 0.09em; }
+.home details { margin-bottom: clamp(14px, 1.7vw, 24px); }
+.home summary { width: fit-content; max-width: 100%; cursor: pointer; list-style: none; font-size: clamp(12px, 4vw, 32px); font-weight: 500; line-height: 1.3; letter-spacing: -0.02em; white-space: nowrap; }
+.home summary::-webkit-details-marker { display: none; }
+.home summary span { color: var(--accent); font-weight: 600; border-bottom: 0.07em solid color-mix(in srgb, var(--accent) 35%, transparent); }
+.home summary span::after { content: "\00a0+"; font-weight: 400; }
+.home details[open] summary span::after { content: "\00a0–"; }
+.home summary:hover span, .home details[open] summary span { border-color: var(--accent); }
+.home summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 3px; }
+/* Long text in a point wraps. It does not make the block wider. */
+.home details > ul, .home details > p { width: 0; min-width: 100%; }
+.home details > ul { list-style: none; margin: 0; padding: 12px 0 8px; }
+.home details > p { margin: 0; padding-top: 12px; }
+.home details > p + ul { padding-top: 6px; }
+.home p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.45; text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+.home li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: baseline; padding: 9px 0; text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+.home li p { grid-column: 1 / -1; }
+.home h3 { margin: 0; font-size: 18px; line-height: 1.4; text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+.home .role { margin-left: 8px; font-weight: 400; letter-spacing: 0; }
+.home .role, .home .side { color: var(--muted); font-size: 14.5px; }
+.home .side { white-space: nowrap; }
+.home .all { font-size: 15px; }
+.home .links { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 44px; }
 
 .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
 /* With an odd number of cards, the first one takes the full width, so no card is alone in a row. */
 .projects .project:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
-.more { margin: 1.5rem 0 0; font-family: var(--sans); font-size: var(--fs-small); text-align: left; }
-.more a { text-decoration: none; }
-.more a:hover { text-decoration: underline; }
 .project {
   display: flex;
   flex-direction: column;
@@ -187,17 +166,8 @@ h3 .company { color: var(--heading); }
 .project p:last-child { margin-bottom: 0; }
 .project .result { padding-left: 0.9rem; border-left: 2px solid var(--accent); }
 
-.plain { list-style: none; margin: 0; padding: 0; }
-.plain li { margin-bottom: 1.1rem; }
-.plain li:last-child { margin-bottom: 0; }
-.plain strong, .plain .paper { font-family: var(--sans); font-size: var(--fs-title); font-weight: 600; }
-.plain .paper, .plain strong { color: var(--heading); }
-.plain .paper { text-decoration: none; }
-.plain a.paper:hover { text-decoration: underline; }
-.plain > li > .meta { display: block; margin-top: 0.15rem; line-height: 1.5; }
-.plain.rows li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
 /* A date stays on one line. The name beside it wraps instead. */
-.plain.rows li > .meta, .post-list time, .timeline .when { white-space: nowrap; flex: none; }
+.post-list time, .timeline .when { white-space: nowrap; flex: none; }
 
 .meta, time { font-family: var(--sans); font-size: var(--fs-small); color: var(--muted); }
 
@@ -234,7 +204,6 @@ h3 .company { color: var(--heading); }
 .repo-prs > li + li { margin-top: 1.4rem; padding-top: 1.4rem; border-top: 1px solid var(--rule); }
 .repo-prs .pr-link { font-family: var(--sans); font-weight: 600; color: var(--accent); text-decoration: none; }
 .repo-prs .pr-link:hover { text-decoration: underline; }
-.site-header nav .short { display: none; }
 .post-list li { display: flow-root; margin-bottom: 0.75rem; }
 .post-list time {
   line-height: calc(var(--fs-title) * 1.7);  /* the height of one title line */
@@ -285,22 +254,15 @@ blockquote { margin: 1.5rem 0; padding-left: 1rem; border-left: 2px solid var(--
   body { font-size: 16px; }
   h1 { font-size: 1.7rem; }
   .site-header { padding-bottom: 2.5rem; }
-  .hero { grid-template-columns: 1fr; gap: 1.5rem; }
-  .hero-side { order: -1; align-items: flex-start; }
   .projects { grid-template-columns: 1fr; }
-  .highlights summary { flex-wrap: wrap; gap: 0 0.9rem; }
-  .highlights .h-note { flex-basis: 100%; margin-left: 1.8rem; text-align: left; }
-  .highlights details p { margin-left: 0; }
-  .portrait { width: 120px; height: 120px; margin-top: 0; }
-  .hero-side { flex-direction: row; align-items: center; gap: 1.5rem; }
-  .logos { flex-direction: row; gap: 12px; }
-  .logos a { height: 28px; }
+  .home li { column-gap: 12px; }
+  .home .links { column-gap: 14px; font-size: 14.5px; }
+  .home .role { display: block; margin-left: 0; }
+  .home h1, .home h3 { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
   .site-header nav { display: flex; justify-content: space-between; width: 100%; font-size: 0.85rem; }
   .site-header nav a { margin-left: 0; }
-  .site-header nav .long { display: none; }
-  .site-header nav .short { display: inline; }
   /* All running text is justified, titles too. Hyphens keep the gaps between words small. */
-  h1, h3, main .meta, .project p.meta, .plain li, .post-list li, .highlights .h-note {
+  h1, h3, main .meta, .project p.meta, .post-list li {
     text-align: justify; hyphens: auto; -webkit-hyphens: auto;
   }
   /* The category and date go under the title, like the authors under a paper. */
@@ -311,14 +273,6 @@ blockquote { margin: 1.5rem 0; padding-left: 1rem; border-left: 2px solid var(--
   .project, .project .shot img { transition: none; }
   .project:hover .shot img { transform: none; }
   .project:hover { transform: none; }
-}
-
-@media (max-width: 380px) {
-  .hero-side { gap: 1rem; }
-  .portrait { width: 100px; height: 100px; }
-  .logos { gap: 10px; }
-  .logos a { height: 24px; }
-  .site-header nav { font-size: 0.8rem; }
 }
 
 /* The smallest phones: let the menu wrap onto a second line. */

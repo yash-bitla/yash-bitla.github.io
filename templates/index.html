@@ -1,92 +1,64 @@
 {% extends "base.html" %}
-{% from "_project.html" import project_card %}
+{% block header %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block main_class %}home{% endblock %}
+{% macro name(text, url, title="") %}<h3>{% if url %}<a href="{{ url }}"{% if title %} title="{{ title }}"{% endif %}>{{ text }}</a>{% else %}<span class="name"{% if title %} title="{{ title }}"{% endif %}>{{ text }}</span>{% endif %}{{ caller() if caller }}</h3>{% endmacro %}
 {% block content %}
-<section class="hero">
-  <div class="hero-text">
-    <p class="tagline">Building AI into software</p>
-    <h1>Hi, I'm Yash.</h1>
-    <p class="quip">I <del>write</del> code.</p>
-    {{ about }}
-  </div>
-  <aside class="hero-side">
-    <img class="portrait" src="{{ site.photo }}" alt="Portrait of {{ site.name }}" width="640" height="640">
-    <ul class="logos">
-      {% for logo in site.logos %}
-      <li><a href="{{ logo.url }}" title="{{ logo.name }}"{% if logo.wide %} class="wide"{% endif %}><picture>{% if logo.src_dark %}<source srcset="{{ logo.src_dark }}" media="(prefers-color-scheme: dark)">{% endif %}<img src="{{ logo.src }}" alt="{{ logo.name }}"></picture></a></li>
-      {% endfor %}
-    </ul>
-  </aside>
-</section>
+<h1><img src="{{ site.photo }}" alt="Portrait of {{ site.name }}" width="640" height="640">Hi, I'm Yash. I <del>write</del> code.</h1>
 
-<section id="experience">
-  <h2>Experience</h2>
-  <ol class="timeline">
+{# Each point is a <details> with the same name, so the browser keeps one open at a time. No script. #}
+<details name="point">
+  <summary>At work, I engineer <span>AI platforms for healthcare</span></summary>
+  <ul>
     {% for job in site.experience %}
-    <li class="{{ 'current' if job.current }}">
-      <div class="when">{{ job.dates }}</div>
-      <h3>{% if job.url %}<a href="{{ job.url }}">{{ job.company }}</a>{% else %}<span class="company">{{ job.company }}</span>{% endif %}{% if job.about %} <span class="company-note">({{ job.about }})</span>{% endif %}</h3>
-      <p class="meta">{{ job.role }} · {{ job.place }}</p>
-      <p>{{ job.summary }}</p>
-      {% if job.highlights %}
-      <div class="highlights">
-        {% for item in job.highlights %}
-        <details>
-          <summary><span class="h-title">{{ item.title }}</span><span class="h-note">{{ item.note }}</span></summary>
-          <p>{{ item.text }}</p>
-        </details>
-        {% endfor %}
-      </div>
-      {% endif %}
-    </li>
-    {% endfor %}
-  </ol>
-</section>
-
-<section id="research">
-  <h2>Research</h2>
-  <ul class="plain">
-    {% for paper in site.publications %}
     <li>
-      {% if paper.url %}<a class="paper" href="{{ paper.url }}">{{ paper.title }}</a>{% else %}<span class="paper">{{ paper.title }}</span>{% endif %}
-      <span class="meta">{{ paper.authors }}. {{ paper.venue }}.</span>
+      {% call name(job.company, job.url) %} <span class="role">{{ job.role }}</span>{% endcall %}
+      <span class="side">{{ job.years }}</span>
+      <p>{{ job.line }}</p>
     </li>
     {% endfor %}
   </ul>
-</section>
+</details>
 
-<section id="projects">
-  <h2>Projects</h2>
-  <div class="projects">
-    {% for project in site.projects[:home_projects] %}{{ project_card(project) }}{% endfor %}
-  </div>
-  {% if site.projects|length > home_projects %}<p class="more"><a href="/projects/">All {{ site.projects|length }} projects →</a></p>{% endif %}
-</section>
+<details name="point">
+  <summary>At USC, I research <span>how models see cities</span></summary>
+  <p>{{ site.research.line }}</p>
+  <ul>
+    {% for paper in site.publications %}
+    <li>{{ name(paper.short, paper.url, paper.title) }}<span class="side">{{ paper.venue }}</span></li>
+    {% endfor %}
+  </ul>
+</details>
+
+<details name="point">
+  <summary>On my own, I build <span>systems I can measure</span></summary>
+  <ul>
+    {% for project in site.projects[:home_projects] %}
+    <li>{{ name(project.name, project.url) }}<span class="side">{{ project.field }}</span><p>{{ project.line }}</p></li>
+    {% endfor %}
+    <li><a class="all" href="/projects/">All projects →</a></li>
+  </ul>
+</details>
 
 {% if posts %}
-<section id="blog">
-  <h2>Blog</h2>
-  <ul class="post-list">
-    {% for post in posts[:3] %}
-    <li>
-      <a href="/blog/{{ post.slug }}/">{{ post.title }}</a>
-      <time datetime="{{ post.date.isoformat() }}">{{ post.category }} · {{ post.date.strftime("%b %Y") }}</time>
-    </li>
+<details name="point">
+  <summary>Then I write about <span>all the things I find out</span></summary>
+  <ul>
+    {% for post in posts[:home_posts] %}
+    <li>{{ name(post.title, "/blog/" ~ post.slug ~ "/") }}<time class="side" datetime="{{ post.date.isoformat() }}">{{ post.date.strftime("%b %Y") }}</time></li>
     {% endfor %}
+    <li><a class="all" href="/blog/">All posts →</a></li>
   </ul>
-  {% if posts|length > 3 %}<p><a href="/blog/">All posts</a></p>{% endif %}
-</section>
+</details>
 {% endif %}
 
-<section id="education">
-  <h2>Education</h2>
-  <ul class="plain rows">
-    {% for school in site.education %}
-    <li>
-      <span><strong>{{ school.school }}</strong><br><span class="meta">{{ school.degree }}</span></span>
-      <span class="meta">{{ school.dates }}</span>
-    </li>
-    {% endfor %}
-  </ul>
-</section>
+<details name="point">
+  <summary>Otherwise, I am in <span>a cafe I have not tried</span></summary>
+  <p>Usually with a coffee I will have opinions about. I also collect more Pop Mart figures than I will admit.</p>
+</details>
 
+<nav class="links" aria-label="Links">
+  {% for link in site.links %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}
+  <a href="mailto:{{ site.email }}">Email</a>
+</nav>
 {% endblock %}

@@ -13,8 +13,8 @@ python build.py --serve     # http://localhost:8000, rebuilds when a file change
 
 | To change | Edit |
 |---|---|
-| The text at the top of the home page | `content/about.md` |
-| Experience, projects, research, education, links | `site.toml` |
+| The five sentences on the home page | `templates/index.html` |
+| Jobs, projects, papers, links | `site.toml` |
 | The photo | `static/yash.jpg` (square) |
 | Layout | `templates/` |
 | Colors and fonts | `static/style.css` |
@@ -26,6 +26,8 @@ Add a `[[projects]]` block to `site.toml`, above the others, and put its image i
 ```toml
 [[projects]]
 name = "Project name"
+field = "backend"              # one or two words, on the right side of the home page
+line = "what it does, in a few lowercase words"
 image = "/img/project.png"
 image_alt = "What the image shows"
 image_fit = "cover"            # or "contain" for a chart that must not be cropped
@@ -35,7 +37,7 @@ result = "The main measured result."
 stack = "Python · Tool · Tool"
 ```
 
-The grid adjusts to the number of projects. The home page shows the first 6. With more than 6, the site also builds `/projects/` with the full list.
+The home page shows the first 5, with `field` and `line`. `/projects/` shows all of them, with the picture and the full text.
 
 ## Write a post
 
@@ -53,7 +55,7 @@ draft: true
 The post, in Markdown. Code blocks, tables and footnotes work.
 ```
 
-A post with `draft: true` is left out of the build. Use `python build.py --serve --drafts` to preview it. The Blog section and the feed appear when the first post is published.
+A post with `draft: true` is left out of the build. Use `python build.py --serve --drafts` to preview it. The home page shows the newest 3 posts, and `/blog/` shows all of them.
 
 ## Deploy
 

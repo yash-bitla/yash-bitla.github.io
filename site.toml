@@ -13,77 +13,49 @@ label = "LinkedIn"
 url = "https://linkedin.com/in/yash-bitla"
 
 [[links]]
+label = "Open Source"
+url = "/oss/"
+
+[[links]]
 label = "Resume"
 url = "/Yash-Bitla-Resume.pdf"
 
-# Logos under the photo, in this order.
-[[logos]]
-name = "Age Bold"
-src = "/logos/agebold.svg"
-url = "https://www.agebold.com"
-
-[[logos]]
-name = "University of Southern California"
-src = "/logos/usc.png"
-url = "https://www.usc.edu"
-
-[[logos]]
-name = "USC Integrated Media Systems Center"
-src = "/logos/imsc-light.png"
-src_dark = "/logos/imsc-dark.png"
-url = "https://imsc.usc.edu/"
-wide = true
-
+# Jobs, newest first. The resume holds the details.
 [[experience]]
 company = "Age Bold"
-about = "Series A digital health startup, backed by a16z and Khosla Ventures"
 url = "https://www.agebold.com"
 role = "Software Engineer"
-dates = "Sep 2024 – Present"
-place = "Los Angeles"
-current = true
-summary = "I lead Bold's integrations with 9 national health plans, worth about $15M and covering more than 11M eligible Medicare members, from technical scoping to the secure PHI exchange with each plan. Along the way, I scaled HIPAA-compliant eligibility ingestion 22x to unblock Kaiser Permanente, our largest contract, and I built the real-time eligibility check at signup and the platform Client Success uses to onboard new partners. I also built Bold's first production ML platform on MLflow, Databricks and ECS, which serves our recommendation models to 177K active members at under 50 ms p99, and I use LLMs to turn class transcripts and member assessments into model features. For members, I built the AI-curated daily plan and real-time class switching, which raised billable conversion 18% and class completion from 21% to 37% in A/B tests."
-
-[[experience]]
-company = "USC Integrated Media Systems Center"
-about = "Research center at the University of Southern California"
-url = "https://imsc.usc.edu/"
-role = "Researcher"
-dates = "May 2022 – Present"
-place = "Los Angeles"
-current = true
-summary = "I research computer vision and vision-language models for smart city problems under Prof. Seon Ho Kim. I built the detection and tracking system for street-level monitoring of homeless encampments in Los Angeles (IEEE ICIP 2023), applied deep learning to geo-referenced street images for urban street monitoring (BIC 2024), and co-authored a paper on detector and VLM orchestration for disaster response (IEEE Big Data 2026). Now I study which visual cues and scene layouts CLIP models use when they are adapted to locate street-level images within a city, and I am part of a systematic review of how detectors and VLMs are deployed for disaster response under limits on compute, bandwidth and mission time."
+years = "2024 – Present"
+line = "ai platform and health plan integrations"
 
 [[experience]]
 company = "Dragonfruit AI"
-about = "Series A video AI startup"
 url = "https://www.dragonfruit.ai"
 role = "Software Engineer Intern"
-dates = "Mar 2024 – Aug 2024"
-place = "Menlo Park"
-summary = "I built backend and ML infrastructure for a video AI platform. My work included Dockerized model training pipelines with Weights & Biases tracking, and asynchronous alert processing with Celery, RabbitMQ and PostgreSQL that analyzed 10,000 false-positive alerts."
+years = "2024"
+line = "alert processing backend and ml infrastructure for a video ai platform"
 
 [[experience]]
-company = "SoFi Technology Solutions"
-about = "Payment Hub team at Galileo, a SoFi company"
+company = "SoFi"
 url = "https://www.sofi.com"
 role = "Software Engineer Intern"
-dates = "May 2023 – Aug 2023"
-place = "San Francisco"
-summary = "Built the monitoring system for a newly launched Fraud Detection Service that screens 100,000 ACH transactions a day. It captures metrics and results asynchronously with Python and RabbitMQ, so monitoring adds no latency to fraud checks. I also extended the script that opens the service to more clients, kept PCI data handling correct, and deployed the work to client validation on AWS EKS with Terraform and Octopus. This laid the foundation for the service to grow from a handful of clients to dozens."
+years = "2023"
+line = "fraud detection monitoring for banking transactions"
 
 [[experience]]
 company = "Development Monitors"
 role = "Software Engineer, ML"
-dates = "Jan 2021 – Dec 2021"
-place = "Arlington"
-summary = "I built a computer vision pipeline that detects building footprints and roof types in satellite imagery of Afghanistan and the USA, and turns them into map polygons for a community mapping web application. I trained the model that digitizes Afghan roofs to 80% IoU, which cut the digitizing time from 20 minutes to 1 minute. I also automated flood risk analysis for a World Bank project: it overlays the detected buildings on historical flood data for 6 villages in Afghanistan and for areas in the USA, which cut each analysis from 10 minutes to 30 seconds."
+years = "2021"
+line = "building detection pipeline for satellite images"
 
-# Projects, newest first. The home page shows the first 6. With more than 6, the site
-# also builds /projects/ with the full list. Give each one an image in static/img/.
-# The image area is 16:9. `image_fit` is "cover" (fill and crop) or "contain" (show all).
+# Projects, newest first. The home page shows the first 5, with `field` and `line`.
+# /projects/ shows all of them, with the picture, summary, result and stack.
+# Give each one an image in static/img/. The image area is 16:9. `image_fit` is
+# "cover" (fill and crop) or "contain" (show all).
 [[projects]]
 name = "Map Time Machine"
+field = "maps"
+line = "shows how volunteers mapped a city, on any day since 2008"
 image = "/img/map-time-machine/card.jpg"
 image_alt = "The map of Venice, Los Angeles, with a line in the middle: mostly empty blocks on 1 April 2016 on the left, and blocks full of buildings on 30 November 2026 on the right"
 image_fit = "cover"
@@ -94,6 +66,8 @@ stack = "Python · JavaScript · HTTP range requests · Zstandard · Cloudflare 
 
 [[projects]]
 name = "Event Discovery Service"
+field = "backend"
+line = "finds nearby events and keeps working when its data source fails"
 image = "/img/event-discovery-load.png"
 image_alt = "Chart of requests served against requests sent: with the Redis cache the service serves all 1,200 a second, and without it the service stops near 600"
 image_fit = "contain"
@@ -104,6 +78,8 @@ stack = "Python · FastAPI · PostgreSQL + PostGIS · Redis · Docker"
 
 [[projects]]
 name = "leantrack"
+field = "computer vision"
+line = "tracks people in live video without waiting for the detector"
 image = "/img/leantrack-live.gif"
 image_alt = "People tracked on a street at night: with a background detector and optical flow, each box stays on its person"
 image_fit = "cover"
@@ -114,6 +90,8 @@ stack = "Python · OpenCV · ONNX Runtime · FastAPI"
 
 [[projects]]
 name = "Hybrid Retrieval Engine"
+field = "search"
+line = "search engine that measures what each stage adds"
 image = "/img/scifact-rerank.png"
 image_alt = "Chart of ranking quality against latency for two rerankers at four depths"
 image_fit = "contain"
@@ -124,6 +102,8 @@ stack = "Python · NumPy · Numba · FAISS"
 
 [[projects]]
 name = "Drone Coverage Planner"
+field = "optimization"
+line = "routes and charging schedules for fleets of mapping drones"
 image = "/img/drone-demo.gif"
 image_alt = "Animated replay of a four-drone coverage plan with flight lanes and a schedule chart"
 image_fit = "cover"
@@ -132,32 +112,26 @@ summary = "Plans routes and charging schedules for a fleet of battery-limited dr
 result = "Plans finish about 41% sooner than the DARP + STC approach it replaces, on 60 seeded instances, and an independent validator checks every plan."
 stack = "Python · Numba · FastAPI · React"
 
-[[publications]]
-title = "Visual Intelligence for Resilient Cities: Constraint-Aware Orchestration of Detectors and VLMs for Urban Disaster Understanding"
-authors = "Tejas Rajurkar, Abdullah Alfarrarjeh, Nealson Setiawan, Minkyung Kim, Yash Bitla, Seon Ho Kim"
-venue = "IEEE International Conference on Big Data (Big Data 2026), to appear"
+# Papers, newest first. `short` is the text on the home page.
+[research]
+line = "computer vision research under Prof. Seon Ho Kim, currently studying how vision-language models locate street photos"
 
 [[publications]]
+short = "Detectors and VLMs for disaster response"
+title = "Visual Intelligence for Resilient Cities: Constraint-Aware Orchestration of Detectors and VLMs for Urban Disaster Understanding"
+venue = "IEEE Big Data 2026"
+
+[[publications]]
+short = "Monitoring urban streets with deep learning"
 title = "Monitoring Urban Streets Using Deep Learning with Geo-Referenced Images"
 url = "http://bic-conference.org/2024/02_BIC_2024_Programbook_20240812_7.pdf"
-authors = "Yash Bitla, Harshita Poojary, Seon Ho Kim"
-venue = "8th International Conference on Big Data, IoT, and Cloud Computing (BIC 2024), Hanoi"
+venue = "BIC 2024"
 
 [[publications]]
+short = "Detecting and counting homeless encampments"
 title = "Object Detection and Counting Challenges in Real Street Monitoring: Case Study of Homeless Encampments"
 url = "https://ieeexplore.ieee.org/abstract/document/10222473"
-authors = "Yash Bitla, Abdullah Alfarrarjeh, Seon Ho Kim, Utkarsh Baranwal"
-venue = "IEEE International Conference on Image Processing (ICIP 2023)"
-
-[[education]]
-school = "University of Southern California"
-degree = "M.S. in Computer Science"
-dates = "2022 – 2023"
-
-[[education]]
-school = "University of Mumbai"
-degree = "B.E. in Computer Science"
-dates = "2017 – 2021"
+venue = "IEEE ICIP 2023"
 
 # Open source page (/oss/). Data comes from GitHub at build time.
 [oss]
