@@ -57,3 +57,5 @@ The definition matters too. In some of the 50, the readers saw two different err
 I would read the failures before designing the fix. An afternoon with 50 logs would have told me most of this, and I had planned for five projects before I read one.
 
 Those logs also left me with a different question. My tool assumed that a broken test has a bad change behind it, and most of the time I could not find one. So can an agent look at a failed test and tell a real bug from a false alarm, faster and more reliably than running the test again?
+
+That is what I want to try next.
