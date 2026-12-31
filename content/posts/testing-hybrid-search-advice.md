@@ -1,116 +1,80 @@
 ---
-title: Your RAG search may not need a reranker. Here is how I checked mine.
+title: I tested the standard RAG recipe. About half held up.
 date: 2026-10-08
-summary: I built a search engine in stages and measured each one on two datasets. Rank fusion did not beat dense retrieval, and neither reranker was worth its cost.
+summary: Vector search helped on both of my datasets. Fusion helped only after I tuned it. Two general-purpose rerankers gave no measurable gain on the one dataset where I tried them.
 ---
 
-If you ask how to build good search for a RAG system, you get the same recipe almost everywhere: combine keyword search with vector search, fuse the two with reciprocal rank fusion, then put a reranker on top.
+RAG means that you search your documents first, then give the best matches to a language model so it can answer from them. If you ask how to build the search part, you get the same recipe almost everywhere: add vector search to keyword search, fuse the two rankings, then put a reranker on top.
 
-I wanted to know how much each step is worth. So I built the pipeline one stage at a time and measured every stage against the one before it. On the two datasets I used, about half of the recipe held up.
+I built that pipeline one step at a time and measured each step. Vector search helped a lot. Fusion in its usual form did not help, and a tuned version helped a little. The rerankers gave no gain I could measure. That last result is the narrowest one: it comes from one dataset, 300 scientific claims, and two general-purpose rerankers.
 
-The code and every number in this post are in [hybrid-retrieval-engine](https://github.com/yash-bitla/hybrid-retrieval-engine).
+The code and results are in [hybrid-retrieval-engine](https://github.com/yash-bitla/hybrid-retrieval-engine).
 
-## The setup
+## How I measured
 
-I used two datasets from the [BEIR](https://github.com/beir-cellar/beir) benchmark:
+I used two datasets from the [BEIR](https://github.com/beir-cellar/beir) benchmark. **SciFact** has 300 scientific claims to match against 5,183 paper abstracts. **FiQA** has 648 finance questions to match against 57,638 forum answers.
 
-- **SciFact**: 5,183 paper abstracts and 300 scientific claims to match against them.
-- **FiQA**: 57,638 finance forum answers and 648 questions.
+The score is nDCG@10. It looks at the first ten results and runs from 0 to 1. It is higher when the right documents are nearer the top.
 
-The quality metric is nDCG@10. It runs from 0 to 1, and it is higher when the right documents are nearer the top of the first ten results.
+Many of the differences below are small, so I compared the two systems query by query, on the same queries. This is a paired test. The average scores alone were too noisy to separate systems that were 0.02 apart. When I say a difference is significant, I mean that its 95% interval in the paired test does not include zero. I ran several of these tests without correcting for the number of them, so treat the ones close to zero with some care.
 
-I set three rules before I looked at any result:
+As a check on my code, my keyword search scores 0.660 on SciFact and 0.236 on FiQA. The BEIR paper reports 0.665 and 0.236.
 
-1. **Tune on training queries, test once.** Anything with a knob was tuned on the training split. The test queries were used one time, for the final tables.
-2. **Compare with a paired test.** With 300 queries, the confidence interval on nDCG@10 is about ±0.045. Two retrievers that differ by 0.02 have overlapping intervals, but they answer the same queries, so I bootstrap the per-query difference instead. If that interval excludes zero, the difference is real.
-3. **Check against published numbers.** My BM25 scores 0.660 on SciFact and 0.236 on FiQA. The BEIR paper reports 0.665 and 0.236. If those had not matched, nothing after them would mean much.
+## Step 1: vector search
 
-## Dense retrieval beat BM25. No surprise.
+**The advice:** do not rely on keywords alone.
 
-BM25 is my own implementation: an inverted index that matches words. Dense retrieval uses a small embedding model (`bge-small-en-v1.5`) and matches by meaning.
+Keyword search here is BM25, a classic formula that scores a document by the query words it contains, with more credit for rare words. Vector search, also called dense retrieval, uses a model to turn each text into a list of numbers, so that texts with similar meaning land close together. I used a small model, `bge-small-en-v1.5`.
 
-| Retriever | SciFact nDCG@10 | FiQA nDCG@10 | Latency (P50) |
-|---|---:|---:|---:|
-| BM25 | 0.660 | 0.236 | under 1 ms |
-| Dense | 0.713 | 0.403 | 7 to 9 ms |
+**What happened:** vector search won on both datasets. It went from 0.660 to 0.713 on SciFact, and from 0.236 to 0.403 on FiQA. Both gains are significant. The cost is time: 7 to 9 ms for a typical query, against under 1 ms for BM25.
 
-Dense is better on both, by 0.052 and 0.168, and both differences are significant. It is also slower, and almost all of that time is the model turning the query into a vector.
+**What to do:** start here. It was the largest gain of the three steps. You may not need an approximate vector index yet, either. On FiQA, one made the whole query only 13% faster, because most of the time goes into turning the query into a vector.
 
-So far the recipe holds.
+## Step 2: fusion
 
-## Rank fusion did not beat dense retrieval
+**The advice:** run both searches and merge the rankings with reciprocal rank fusion (RRF). RRF gives each document points for its position in each list and adds them up. It ignores the original scores, so there is almost nothing to set up.
 
-This is the step everyone recommends. Reciprocal rank fusion (RRF) merges two rankings by position, so you do not need to make their scores comparable. It is simple and it needs no tuning.
+**What happened:** this is the change in nDCG@10 against vector search alone.
 
-It also did not help.
-
-| Compared with dense alone | SciFact | FiQA |
+| Fusion | SciFact | FiQA |
 |---|---|---|
-| Hybrid with RRF | -0.009 (not significant) | **-0.054 (significant)** |
-| Hybrid with a tuned weight | +0.018 (significant) | +0.009 (significant) |
+| RRF | -0.009 (not significant) | -0.054 (significant) |
+| Tuned weight | +0.018 (significant) | +0.009 (significant) |
 
-On SciFact, RRF was no better than dense. On FiQA it was clearly worse.
+RRF made no measurable difference on SciFact and was worse on FiQA. It gives both searches an equal vote. On FiQA, BM25 is far behind, so I read the loss as the weaker search pulling good results down.
 
-The reason is that RRF gives both retrievers an equal vote. On FiQA, BM25 is far behind dense (0.236 against 0.403), so half of the vote comes from a much weaker system, and it pulls good results down.
+The second row is a weighted sum of the two scores. I tried 11 weights on separate training queries and kept the best one: 70% vector search for SciFact, 80% for FiQA. That beat vector search on both, by a small margin. I had expected a bigger jump from hybrid search.
 
-A weighted fusion fixes this. I normalized each retriever's scores, then tried 11 weights on the training queries. The best mix was 70% dense on SciFact and 80% dense on FiQA. That version beat dense on both datasets.
+Fusion also found more of the right documents on SciFact. The share of them in the top 100 went from 94.2% to 96.8%. On FiQA it stayed at 69.6%.
 
-But look at the size of the win: 0.018 and 0.009. It is real, and it is small. Hybrid search was not the big jump I expected. What it did improve on SciFact was recall: the share of relevant documents in the top 100 went from 94.2% to 96.8%.
+**What to do:** if one of your searches is much weaker than the other, do not give them equal votes. Tune the weight on queries that you keep apart from your test set, and expect a small gain.
 
-## Neither reranker was worth its cost
+## Step 3: the reranker
 
-A reranker is a slower model that reads the query and each candidate together and rescores them. I tested two cross-encoders on SciFact, a small one (23M parameters) and a larger one (278M), each at four depths: rerank the top 10, 20, 50, or 100.
+**The advice:** take the top results and let a slower model put them in a better order. A reranker reads the query and one candidate document together and gives the pair a score.
 
-![nDCG@10 against P95 latency for two rerankers at four depths. Both lines fall as depth grows.](/img/scifact-rerank.png)
+**What happened:** I ran two rerankers on top of the tuned fusion, on SciFact only. The small one has 23M parameters and the large one has 278M. Each one reranked the top 10, 20, 50 or 100 results.
 
-The dashed line is the pipeline with no reranker: 0.731 nDCG@10. The chart plots P95 latency, and the table below gives the median.
+![nDCG@10 against P95 latency on SciFact for two rerankers at four depths. Both lines fall as depth grows. Only the large reranker at depth 10 is above the line for no reranker.](/img/scifact-rerank.png)
 
-| Reranker | Depth | nDCG@10 | Change | Latency (P50) |
-|---|---:|---:|---|---:|
-| None | | 0.731 | | 11 ms |
-| Small | 10 | 0.711 | -0.020 | 62 ms |
-| Small | 100 | 0.690 | -0.041 (significant) | 443 ms |
-| Large | 10 | 0.734 | +0.003 (not significant) | 312 ms |
-| Large | 100 | 0.710 | -0.021 | 2,635 ms |
+*The dashed line is the pipeline with no reranker. The chart shows P95 latency, the time that 95% of queries stay under. The table shows the median.*
 
-The small model made the ranking worse. The large one never moved it by a significant amount, and its best result cost 312 ms against 11 ms. That is 28 times the latency for nothing I could measure.
+| Reranker | Depth | Change in nDCG@10 | Median latency |
+|---|---:|---|---:|
+| None | | (0.731) | 11.1 ms |
+| Small | 10 | -0.020 (not significant) | 62 ms |
+| Small | 100 | -0.041 (significant) | 443 ms |
+| Large | 10 | +0.003 (not significant) | 312 ms |
+| Large | 100 | -0.021 (not significant) | 2,635 ms |
 
-The part that surprised me most is the slope. Both lines go **down** as the reranker sees more candidates. The first stage already had 96.8% of the relevant documents in its top 100, so better documents were there to promote. The rerankers promoted the wrong ones.
+The small reranker scored lower at every depth, and the loss was significant at 20, 50 and 100. It took 6 to 40 times as long as no reranker (62 / 11.1 = 5.6 and 443 / 11.1 = 40).
 
-My best guess is domain mismatch. Both rerankers are general-purpose models, and SciFact queries are scientific claims. I did not test that explanation, and I only ran the rerankers on one dataset, so treat this as one data point and not a law. It is still a useful one: a reranker is a hypothesis to test on your own data, not a default.
+The large one made no significant difference at any depth. It took 28 to 237 times as long (312 / 11.1 = 28 and 2,635 / 11.1 = 237). With 300 queries I cannot rule out a small gain. At its best depth, the interval runs from -0.018 to +0.023.
 
-## The two speed-ups, and why only one mattered
+For both models, the average score fell each time I gave them more candidates. I tested each depth against no reranker, and did not test the depths against each other, so I would read that as a pattern in this data. More good documents were there to find, since the top 100 held 96.8% of them.
 
-**Pruning BM25.** A plain BM25 search reads every index entry for every query word. MaxScore, an algorithm from 1995, skips documents that cannot reach the top ten, and it returns exactly the same results.
+My best guess is that general-purpose rerankers do not suit scientific claims. I did not test that. A reranker trained for the domain, or a different set of documents, could give a different answer.
 
-| Documents | Plain (P50) | MaxScore (P50) | Speed-up |
-|---:|---:|---:|---:|
-| 5,183 | 0.10 ms | 0.04 ms | 2.5x |
-| 57,638 | 0.76 ms | 0.26 ms | 2.9x |
-| 522,931 | 4.30 ms | 0.45 ms | 9.6x |
+**What to do:** measure a reranker on your own queries before you ship it, and measure the time it adds. Treat my result as one data point about rerankers, and not as a general rule.
 
-The gain grows with the corpus, and on the largest one MaxScore read only 5% of the index entries. I also ran the same compiled code with pruning switched off, and it was *slower* than the plain NumPy version. So the win comes from the algorithm and not from the compiler.
-
-**Approximate vector search.** HNSW is the index behind most vector databases. On FiQA it found 99.0% of the exact results and was 4.5 times faster than checking every vector (0.29 ms against 1.33 ms).
-
-It also made almost no difference. Encoding the query takes 6.46 ms. So a full query went from 6.46 + 1.33 = 7.79 ms to 6.46 + 0.29 = 6.75 ms, which is 13% faster, in exchange for a longer build, more memory, and a small loss in recall. At 57,000 documents, a matrix multiplication is fine. By my estimate the index starts to matter somewhere near 280,000 documents, where exact search would cost as much as the encoder.
-
-## What I would tell someone building search
-
-On these two datasets:
-
-- **Start with dense retrieval.** It was the largest single gain.
-- **Do not assume fusion helps.** RRF with a weak partner hurt. If you fuse, tune the weight on held-out queries.
-- **Measure a reranker before you ship it.** Mine cost 28 to 240 times the latency and gave nothing back.
-- **Find your real bottleneck first.** I could have spent a week on a vector index to save one millisecond out of eight.
-
-And two things about method that mattered more than any single result:
-
-- **Use a paired test.** Without it, every comparison in this post would have read as "the intervals overlap, so who knows".
-- **Report the result you did not expect.** I started this project expecting to show that hybrid search with a reranker wins. The honest version is more useful.
-
-## Limits
-
-Two datasets, one embedding model, two rerankers, and one laptop. The reranker result is from SciFact only. Latency ratios should transfer to other hardware better than the absolute numbers do. I would not be surprised if a domain-tuned reranker, or a different corpus, changed some of these conclusions, and that is the point: these are things to measure, not things to assume.
-
-Everything here is reproducible from the [repository](https://github.com/yash-bitla/hybrid-retrieval-engine). If you run it on your own data and get a different answer, I would like to hear about it.
+All of this is one embedding model on one laptop, so the exact times will differ on your hardware. The commands to rerun it are in the [repository](https://github.com/yash-bitla/hybrid-retrieval-engine). If you get a different answer on your own data, I would like to hear about it.
