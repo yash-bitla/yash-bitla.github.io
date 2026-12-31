@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 210" role="img" aria-labelledby="t">
+<title id="t">At 350 requests a second, the load test reports a typical response of 2,240 ms. The small second client gets 1.5 ms from the same server.</title>
+<style>
+  .bg{fill:#fbfaf8}.ink{fill:#1c1b19}.mut{fill:#6b6963}.blue{fill:#1f5fbf}.grey{fill:#b9b5ab}
+  text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px}
+  .h{font-weight:600;font-size:16px}.b{font-weight:600}
+  @media (prefers-color-scheme:dark){.bg{fill:#151514}.ink{fill:#e9e7e1}.mut{fill:#9a978f}.blue{fill:#7fb0f5}.grey{fill:#5d5a53}}
+</style>
+<rect width="800" height="210" class="bg"/>
+<text x="28" y="36" class="h ink">Same server, same moment: how long does a request take?</text>
+<text x="190" y="84" text-anchor="end" class="ink">Load test</text>
+<rect x="206" y="62" width="470" height="34" class="grey"/>
+<text x="688" y="84" class="ink b">2,240 ms</text>
+<text x="190" y="138" text-anchor="end" class="ink">Small second client</text>
+<rect x="206" y="116" width="2" height="34" class="blue"/>
+<text x="220" y="138" class="ink b">1.5 ms</text>
+<text x="28" y="188" class="mut">Typical (median) time at 350 requests a second, with the cache</text>
+</svg>
