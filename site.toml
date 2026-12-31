@@ -109,7 +109,7 @@ image_alt = "Animated replay of a four-drone coverage plan with flight lanes and
 image_fit = "cover"
 url = "https://github.com/yash-bitla/drone-coverage-planner"
 summary = "Plans routes and charging schedules for a fleet of battery-limited drones that map an area around obstacles."
-result = "Plans finish about 41% sooner than the DARP + STC approach it replaces, on 60 seeded instances, and an independent validator checks every plan."
+result = "Plans finish about 41% sooner than the DARP + STC approach it replaces, on 60 seeded instances, and a separate validator checks every plan."
 stack = "Python · Numba · FastAPI · React"
 
 # Papers, newest first. `short` is the text on the home page.
