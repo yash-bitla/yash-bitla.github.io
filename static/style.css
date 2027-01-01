@@ -140,6 +140,29 @@ main p, main li { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 .home .all { font-size: 15px; }
 .home .links { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 44px; }
 
+/* Cafe page: the map, then the same cafes as a list. */
+.cafes .lead { margin: 0 0 1rem; color: var(--muted); text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+.places { display: flex; gap: 8px; margin: 0 -20px 14px; padding: 2px 20px; overflow-x: auto; scrollbar-width: none; }
+.places button { flex: none; padding: 5px 13px; border: 1px solid var(--rule); border-radius: 99px; background: none; color: var(--muted); font: inherit; font-size: var(--fs-small); line-height: 1.4; cursor: pointer; }
+.places button span { margin-left: 3px; opacity: 0.7; }
+.places button:hover { color: var(--text); border-color: var(--muted); }
+.places button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.places button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#map { height: clamp(360px, 62svh, 640px); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; font-family: var(--sans); }
+#map .maplibregl-popup-content { padding: 10px 14px; border: 1px solid var(--rule); border-radius: 10px; background: var(--bg); color: var(--text); font-size: 14.5px; line-height: 1.45; box-shadow: none; }
+#map .maplibregl-popup-content b { display: block; }
+#map .maplibregl-popup-tip { display: none; }
+.cafe-list { list-style: none; margin: 0; padding: 0; columns: 3 220px; column-gap: 28px; }
+.cafes .cafe-list li { padding: 4px 0; break-inside: avoid; line-height: 1.45; text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+.cafe-list span { color: var(--muted); font-size: var(--fs-small); }
+@media (max-width: 600px) {
+  #map { height: min(62svh, 460px); }
+  #map .maplibregl-ctrl-bottom-left { display: none; }
+}
+@media (prefers-color-scheme: dark) {
+  #map .maplibregl-ctrl-group, #map .maplibregl-ctrl-attrib.maplibregl-compact { filter: invert(0.88); }
+}
+
 .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
 /* With an odd number of cards, the first one takes the full width, so no card is alone in a row. */
 .projects .project:first-child:nth-last-child(odd) { grid-column: 1 / -1; }

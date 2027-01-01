@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Cafes · {{ site.name }}{% endblock %}
+{% block description %}A map of the cafes {{ site.name }} has tried.{% endblock %}
+{% block head %}<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+  <link rel="stylesheet" href="/maplibre/maplibre-gl.css">{% endblock %}
+{% block main_class %}cafes{% endblock %}
+{% block content %}
+<h1>Cafes I have tried</h1>
+<p class="lead">{{ cafes | length }} cafes in {{ places | length }} places. Know one I have not tried? <a href="mailto:{{ site.email }}?subject=A%20cafe%20to%20try">Tell me</a></p>
+
+{# The script shows this part. Without it, or when the map cannot load, the list below has every cafe. #}
+<div id="cafe-map" hidden>
+  <div class="places" role="group" aria-label="Go to a place">
+    <button type="button" data-place="" aria-pressed="true">All <span>{{ cafes | length }}</span></button>
+    {% for place, group in places.items() %}<button type="button" data-place="{{ place }}" aria-pressed="false">{{ place }} <span>{{ group | length }}</span></button>
+    {% endfor %}
+  </div>
+  <div id="map"></div>
+</div>
+
+{% for place, group in places.items() %}
+<section>
+  <h2>{{ place }}</h2>
+  <ul class="cafe-list">
+    {% for cafe in group | sort(attribute="name") %}
+    <li><a href="{{ cafe.link }}">{{ cafe.name }}</a> <span>{{ cafe.area }}</span></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+
+<script type="application/json" id="cafe-data">{{ cafes | tojson }}</script>
+<script src="/maplibre/maplibre-gl.js" defer></script>
+<script src="/cafes.js" defer></script>
+{% endblock %}

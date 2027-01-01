@@ -57,6 +57,21 @@ The post, in Markdown. Code blocks, tables and footnotes work.
 
 A post with `draft: true` is left out of the build. Use `python build.py --serve --drafts` to preview it. The home page shows the newest 3 posts, and `/blog/` shows all of them.
 
+## Add a cafe
+
+Add a block to `content/cafes.toml`. It appears on the map and in the list at `/cafes/`. A cafe without `lat` and `lon` is not shown.
+
+```toml
+[[cafes]]
+name = "Elm Coffee Roasters"
+area = "Pioneer Square"
+city = "Seattle"               # the button on the map
+lat = 47.60027
+lon = -122.33129
+```
+
+The map is MapLibre GL JS 5.6.0, in `static/maplibre/`. The streets come from OpenFreeMap.
+
 ## Deploy
 
 A push to `main` builds the site and publishes it to GitHub Pages (`.github/workflows/deploy.yml`).

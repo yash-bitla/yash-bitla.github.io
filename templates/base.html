@@ -14,6 +14,7 @@
   <meta property="og:image:alt" content="{{ post.image_alt if post and post.image else 'Yash Bitla, software engineer. Building AI into software.' }}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  {% block head %}{% endblock %}
   <link rel="stylesheet" href="/style.css">
   {% if posts %}<link rel="alternate" type="application/atom+xml" title="{{ site.name }}" href="/feed.xml">{% endif %}
 </head>

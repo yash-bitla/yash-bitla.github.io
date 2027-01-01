@@ -15,6 +15,7 @@ from dataclasses import dataclass
 from datetime import date
 from functools import partial
 from pathlib import Path
+from urllib.parse import urlencode
 
 import markdown
 
@@ -71,10 +72,24 @@ def load_post(path: Path) -> Post:
     )
 
 
+def load_cafes(path: Path) -> list[dict]:
+    """The cafes that have a position. A cafe without one waits in the file until its branch is known."""
+    cafes = [c for c in tomllib.loads(path.read_text(encoding="utf-8"))["cafes"] if "lat" in c]
+    for cafe in cafes:
+        query = urlencode({"api": 1, "query": f"{cafe['name']}, {cafe['area']}, {cafe['city']}"})
+        cafe["link"] = f"https://www.google.com/maps/search/?{query}"
+    return cafes
+
+
 def build(drafts: bool = False) -> None:
     site = tomllib.loads((ROOT / "site.toml").read_text(encoding="utf-8"))
     posts = [load_post(p) for p in sorted((ROOT / "content" / "posts").glob("*.md"))]
     posts = sorted((p for p in posts if drafts or not p.draft), key=lambda p: p.date, reverse=True)
+
+    cafes = load_cafes(ROOT / "content" / "cafes.toml")
+    places: dict[str, list[dict]] = {}
+    for cafe in cafes:
+        places.setdefault(cafe["city"], []).append(cafe)
 
     env = Environment(
         loader=FileSystemLoader(ROOT / "templates"),
@@ -91,13 +106,14 @@ def build(drafts: bool = False) -> None:
     def render(template: str, out: str, **context: object) -> None:
         target = DIST / out
         target.parent.mkdir(parents=True, exist_ok=True)
-        html = env.get_template(template).render(site=site, posts=posts, **context)
+        html = env.get_template(template).render(site=site, posts=posts, cafes=cafes, places=places, **context)
         target.write_text(html, encoding="utf-8")
 
     render("index.html", "index.html", home_projects=HOME_PROJECTS, home_posts=HOME_POSTS,
            home_papers=HOME_PAPERS)
     render("research.html", "research/index.html")
     render("projects.html", "projects/index.html")
+    render("cafes.html", "cafes/index.html")
     render("404.html", "404.html")
     render("oss.html", "oss/index.html", oss=oss.load(ROOT, site.get("oss", {})))
     if posts:
