@@ -288,14 +288,13 @@ blockquote { margin: 1.5rem 0; padding-left: 1rem; border-left: 2px solid var(--
 /* Home page on phones. Each level is smaller than the one above it: heading, points, names, descriptions. */
 @media (max-width: 600px) {
   .home { width: 100%; padding: 36px 0 32px; }
-  .home h1 { margin-bottom: 30px; font-size: clamp(34px, 11.2vw, 46px); line-height: 1.12; white-space: normal; }
-  .home h1 span { display: block; }
-  .home h1 img { display: block; width: 72px; height: 72px; margin: 0 0 18px; }
-  .home details { margin-bottom: 24px; }
+  .home h1 { margin-bottom: 26px; font-size: clamp(24px, 8.2vw, 46px); line-height: 1.2; }
+  .home h1 img { display: block; width: 72px; height: 72px; margin: 0 0 16px; }
+  .home details { margin-bottom: 20px; }
   .home summary { position: relative; width: 100%; padding-right: 34px; white-space: normal; }
-  .home summary small { display: block; margin-bottom: 2px; color: var(--muted); font-size: 15px; font-weight: 400; letter-spacing: 0; }
-  .home summary span { border: 0; font-size: clamp(19px, 6vw, 26px); font-weight: 650; line-height: 1.25; }
-  .home summary span::after { content: "+"; position: absolute; right: 2px; bottom: 0; font-size: 26px; font-weight: 300; line-height: 1.15; }
+  .home summary small { display: block; margin-bottom: 2px; color: var(--muted); font-size: 14px; font-weight: 400; letter-spacing: 0; }
+  .home summary span { border: 0; font-size: clamp(18px, 5.2vw, 26px); font-weight: 650; line-height: 1.25; }
+  .home summary span::after { content: "+"; position: absolute; right: 2px; bottom: 0; font-size: 23px; font-weight: 300; line-height: 1.15; }
   .home details[open] summary span::after { content: "–"; }
   .home h3 { font-size: 15px; }
   .home p, .home .all { font-size: 13.5px; }
