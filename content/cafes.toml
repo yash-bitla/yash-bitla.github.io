@@ -215,3 +215,119 @@ area = "Bandra"
 city = "Mumbai"
 lat = 19.05461
 lon = 72.82581
+
+[[cafes]]
+name = "Cafe Dulce"
+area = "USC"
+city = "Los Angeles"
+lat = 34.02535
+lon = -118.28542
+
+[[cafes]]
+name = "Dunkin'"
+area = "USC"
+city = "Los Angeles"
+lat = 34.02296
+lon = -118.27957
+
+[[cafes]]
+name = "Pot of Cha"
+area = "USC"
+city = "Los Angeles"
+lat = 34.02496
+lon = -118.27867
+
+[[cafes]]
+name = "Starbucks"
+area = "USC"
+city = "Los Angeles"
+
+[[cafes]]
+name = "G&B"
+area = "Downtown"
+city = "Los Angeles"
+lat = 34.05107
+lon = -118.24944
+
+[[cafes]]
+name = "Philz Coffee"
+area = "Downtown"
+city = "Los Angeles"
+lat = 34.04653
+lon = -118.25935
+
+[[cafes]]
+name = "Blue Bottle"
+area = "Culver City"
+city = "Los Angeles"
+lat = 34.02708
+lon = -118.38753
+
+[[cafes]]
+name = "Coffee Bean & Tea Leaf"
+area = "Culver City"
+city = "Los Angeles"
+
+[[cafes]]
+name = "Coffee Commissary"
+area = "Culver City"
+city = "Los Angeles"
+
+[[cafes]]
+name = "Go Get Em Tiger"
+area = "Culver City"
+city = "Los Angeles"
+
+[[cafes]]
+name = "leilō"
+area = "Culver City"
+city = "Los Angeles"
+lat = 34.01425
+lon = -118.40187
+
+[[cafes]]
+name = "Philz Coffee"
+area = "Culver City"
+city = "Los Angeles"
+lat = 34.02424
+lon = -118.3937
+
+[[cafes]]
+name = "Starbucks"
+area = "Culver City"
+city = "Los Angeles"
+
+[[cafes]]
+name = "Village Well Books & Coffee"
+area = "Culver City"
+city = "Los Angeles"
+lat = 34.02087
+lon = -118.39644
+
+[[cafes]]
+name = "Malibu Cafe"
+area = "Malibu"
+city = "Los Angeles"
+lat = 34.09155
+lon = -118.81704
+
+[[cafes]]
+name = "RNY Coffee Studio"
+area = "Koreatown"
+city = "Los Angeles"
+lat = 34.06361
+lon = -118.30633
+
+[[cafes]]
+name = "Cafe De Mama"
+area = "Koreatown"
+city = "Los Angeles"
+lat = 34.0506
+lon = -118.3089
+
+[[cafes]]
+name = "Fleur Café"
+area = "Pico-Union"
+city = "Los Angeles"
+lat = 34.04729
+lon = -118.2702
