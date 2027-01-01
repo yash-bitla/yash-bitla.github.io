@@ -331,3 +331,50 @@ area = "Pico-Union"
 city = "Los Angeles"
 lat = 34.04729
 lon = -118.2702
+
+[[cafes]]
+name = "Caffè Umbria"
+area = "Downtown"
+city = "Seattle"
+
+[[cafes]]
+name = "Elm Coffee Roasters"
+area = "Pioneer Square"
+city = "Seattle"
+lat = 47.60027
+lon = -122.33129
+
+[[cafes]]
+name = "Starbucks, the first store"
+area = "Pike Place"
+city = "Seattle"
+lat = 47.61001
+lon = -122.34258
+
+[[cafes]]
+name = "Little Oddfellows"
+area = "Capitol Hill"
+city = "Seattle"
+lat = 47.61475
+lon = -122.31996
+
+[[cafes]]
+name = "Starbucks Reserve Roastery"
+area = "Capitol Hill"
+city = "Seattle"
+lat = 47.614
+lon = -122.32833
+
+[[cafes]]
+name = "General Porpoise"
+area = "Amazon Spheres"
+city = "Seattle"
+lat = 47.61558
+lon = -122.33953
+
+[[cafes]]
+name = "1 Oz Coffee"
+area = "Mountain View"
+city = "Bay Area"
+lat = 37.38792
+lon = -122.08293
