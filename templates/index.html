@@ -4,11 +4,11 @@
 {% block main_class %}home{% endblock %}
 {% macro name(text, url, title="") %}<h3>{% if url %}<a href="{{ url }}"{% if title %} title="{{ title }}"{% endif %}>{{ text }}</a>{% else %}<span class="name"{% if title %} title="{{ title }}"{% endif %}>{{ text }}</span>{% endif %}{{ caller() if caller }}</h3>{% endmacro %}
 {% block content %}
-<h1><img src="{{ site.photo }}" alt="Portrait of {{ site.name }}" width="640" height="640">Hi, I'm Yash. I <del>write</del> code.</h1>
+<h1><img src="{{ site.photo }}" alt="Portrait of {{ site.name }}" width="640" height="640"><span>Hi, I'm Yash.</span> <span>I <del>write</del> code.</span></h1>
 
 {# Each point is a <details> with the same name, so the browser keeps one open at a time. No script. #}
 <details name="point">
-  <summary>At work, I engineer <span>AI platforms for healthcare</span></summary>
+  <summary><small>At work, I engineer</small> <span>AI platforms for healthcare</span></summary>
   <ul>
     {% for job in site.experience %}
     <li>
@@ -21,7 +21,7 @@
 </details>
 
 <details name="point">
-  <summary>At USC, I research <span>how models see cities</span></summary>
+  <summary><small>At USC, I research</small> <span>how models see cities</span></summary>
   <p>{{ site.research.line }}</p>
   <ul>
     {% for paper in site.publications[:home_papers] %}
@@ -32,7 +32,7 @@
 </details>
 
 <details name="point">
-  <summary>On my own, I build <span>systems I can measure</span></summary>
+  <summary><small>On my own, I build</small> <span>systems I can measure</span></summary>
   <ul>
     {% for project in site.projects[:home_projects] %}
     <li>{{ name(project.name, project.url) }}<span class="side">{{ project.field }}</span><p>{{ project.line }}</p></li>
@@ -43,7 +43,7 @@
 
 {% if posts %}
 <details name="point">
-  <summary>Then I write about <span>all the things I find out</span></summary>
+  <summary><small>Then I write about</small> <span>all the things I find out</span></summary>
   <ul>
     {% for post in posts[:home_posts] %}
     <li>{{ name(post.title, "/blog/" ~ post.slug ~ "/") }}<time class="side" datetime="{{ post.date.isoformat() }}">{{ post.date.strftime("%b %Y") }}</time></li>
@@ -54,7 +54,7 @@
 {% endif %}
 
 <details name="point">
-  <summary>Otherwise, I am in <span>a cafe I have not tried</span></summary>
+  <summary><small>Otherwise, I am in</small> <span>a cafe I have not tried</span></summary>
   <p>Usually with a coffee I will have opinions about. I also collect more Pop Mart figures than I will admit.</p>
 </details>
 

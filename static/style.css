@@ -118,6 +118,7 @@ main p, main li { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 .home del { color: var(--muted); text-decoration-color: var(--accent); text-decoration-thickness: 0.09em; }
 .home details { margin-bottom: clamp(14px, 1.7vw, 24px); }
 .home summary { width: fit-content; max-width: 100%; cursor: pointer; list-style: none; font-size: clamp(12px, 4vw, 32px); font-weight: 500; line-height: 1.3; letter-spacing: -0.02em; white-space: nowrap; }
+.home summary small { font-size: inherit; }
 .home summary::-webkit-details-marker { display: none; }
 .home summary span { color: var(--accent); font-weight: 600; border-bottom: 0.07em solid color-mix(in srgb, var(--accent) 35%, transparent); }
 .home summary span::after { content: "\00a0+"; font-weight: 400; }
@@ -282,4 +283,23 @@ blockquote { margin: 1.5rem 0; padding-left: 1rem; border-left: 2px solid var(--
 /* The smallest phones: let the menu wrap onto a second line. */
 @media (max-width: 340px) {
   .site-header nav { flex-wrap: wrap; justify-content: flex-start; gap: 0.2rem 0.9rem; }
+}
+
+/* Home page on phones. Each level is smaller than the one above it: heading, points, names, descriptions. */
+@media (max-width: 600px) {
+  .home { width: 100%; padding: 36px 0 32px; }
+  .home h1 { margin-bottom: 30px; font-size: clamp(34px, 11.2vw, 46px); line-height: 1.12; white-space: normal; }
+  .home h1 span { display: block; }
+  .home h1 img { display: block; width: 72px; height: 72px; margin: 0 0 18px; }
+  .home details { margin-bottom: 24px; }
+  .home summary { position: relative; width: 100%; padding-right: 34px; white-space: normal; }
+  .home summary small { display: block; margin-bottom: 2px; color: var(--muted); font-size: 15px; font-weight: 400; letter-spacing: 0; }
+  .home summary span { border: 0; font-size: clamp(19px, 6vw, 26px); font-weight: 650; line-height: 1.25; }
+  .home summary span::after { content: "+"; position: absolute; right: 2px; bottom: 0; font-size: 26px; font-weight: 300; line-height: 1.15; }
+  .home details[open] summary span::after { content: "–"; }
+  .home h3 { font-size: 15px; }
+  .home p, .home .all { font-size: 13.5px; }
+  .home .role, .home .side { font-size: 12.5px; }
+  .home li { padding: 7px 0; }
+  .home .links { margin-top: 32px; }
 }
