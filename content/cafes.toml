@@ -1,0 +1,217 @@
+# Cafes on the map. A cafe without lat and lon is not shown yet, because its branch is not confirmed.
+
+[[cafes]]
+name = "Anna Tapari"
+area = "Chembur"
+city = "Mumbai"
+lat = 19.04538
+lon = 72.91393
+
+[[cafes]]
+name = "Barista"
+area = "Chembur"
+city = "Mumbai"
+lat = 19.05188
+lon = 72.9008
+
+[[cafes]]
+name = "Blue Tokai"
+area = "Chembur"
+city = "Mumbai"
+
+[[cafes]]
+name = "Bread Bar"
+area = "Chembur"
+city = "Mumbai"
+
+[[cafes]]
+name = "Cafe Coffee Day"
+area = "Chembur"
+city = "Mumbai"
+
+[[cafes]]
+name = "Coffee Island"
+area = "Chembur"
+city = "Mumbai"
+lat = 19.0566
+lon = 72.89782
+
+[[cafes]]
+name = "Cold Cafee"
+area = "Chembur"
+city = "Mumbai"
+lat = 19.05976
+lon = 72.91036
+
+[[cafes]]
+name = "Gracias Granny"
+area = "Chembur"
+city = "Mumbai"
+lat = 19.05728
+lon = 72.89798
+
+[[cafes]]
+name = "Kerala Cafe"
+area = "Chembur"
+city = "Mumbai"
+lat = 19.05274
+lon = 72.89958
+
+[[cafes]]
+name = "Le Cafe"
+area = "Chembur"
+city = "Mumbai"
+lat = 19.06141
+lon = 72.89967
+
+[[cafes]]
+name = "Tea Ville Cafe"
+area = "Chembur"
+city = "Mumbai"
+lat = 19.05599
+lon = 72.90071
+
+[[cafes]]
+name = "Third Wave Coffee"
+area = "Chembur"
+city = "Mumbai"
+lat = 19.05659
+lon = 72.8978
+
+[[cafes]]
+name = "Candies"
+area = "Bandra"
+city = "Mumbai"
+lat = 19.04955
+lon = 72.82987
+
+[[cafes]]
+name = "Chaayos"
+area = "Bandra"
+city = "Mumbai"
+lat = 19.05085
+lon = 72.82727
+
+[[cafes]]
+name = "Mokai"
+area = "Bandra"
+city = "Mumbai"
+lat = 19.05241
+lon = 72.8285
+
+[[cafes]]
+name = "Starbucks"
+area = "Bandra"
+city = "Mumbai"
+lat = 19.05054
+lon = 72.82726
+
+[[cafes]]
+name = "Subko"
+area = "Bandra"
+city = "Mumbai"
+lat = 19.05317
+lon = 72.83008
+
+[[cafes]]
+name = "Taj Mahal Tea House"
+area = "Bandra"
+city = "Mumbai"
+lat = 19.04857
+lon = 72.82587
+
+[[cafes]]
+name = "The Nutcracker"
+area = "Bandra"
+city = "Mumbai"
+lat = 19.05012
+lon = 72.82646
+
+[[cafes]]
+name = "Tokyo Matcha Bar"
+area = "Bandra"
+city = "Mumbai"
+lat = 19.05276
+lon = 72.82874
+
+[[cafes]]
+name = "Blue Tokai"
+area = "Bandra"
+city = "Mumbai"
+lat = 19.06047
+lon = 72.82435
+
+[[cafes]]
+name = "Bombay Coffee House"
+area = "Bandra"
+city = "Mumbai"
+lat = 19.06336
+lon = 72.83469
+
+[[cafes]]
+name = "Boojee Café"
+area = "Bandra"
+city = "Mumbai"
+lat = 19.06062
+lon = 72.82449
+
+[[cafes]]
+name = "Cafe Bandra"
+area = "Bandra"
+city = "Mumbai"
+lat = 19.06241
+lon = 72.83102
+
+[[cafes]]
+name = "Candies"
+area = "Bandra"
+city = "Mumbai"
+lat = 19.06098
+lon = 72.8269
+
+[[cafes]]
+name = "Earth Cafe"
+area = "Bandra"
+city = "Mumbai"
+lat = 19.05909
+lon = 72.83397
+
+[[cafes]]
+name = "Poetry by Love and Cheesecake"
+area = "Bandra"
+city = "Mumbai"
+lat = 19.06278
+lon = 72.83283
+
+[[cafes]]
+name = "Starbucks"
+area = "Bandra"
+city = "Mumbai"
+
+[[cafes]]
+name = "Coffee by Di Bella"
+area = "Khar"
+city = "Mumbai"
+lat = 19.07054
+lon = 72.82263
+
+[[cafes]]
+name = "Shelter Cafe"
+area = "Khar"
+city = "Mumbai"
+lat = 19.06712
+lon = 72.82412
+
+[[cafes]]
+name = "The Library Cafe"
+area = "Khar"
+city = "Mumbai"
+lat = 19.07074
+lon = 72.82243
+
+[[cafes]]
+name = "Old Street Cafe & Bar"
+area = "Bandra"
+city = "Mumbai"
+lat = 19.05461
+lon = 72.82581
